@@ -70,3 +70,5 @@ with a repo rule, point out the conflict and ask.
   or delete files outside the task without asking.
 - Commit only files you changed for this task, staged by explicit path
   (never `git add -A` or `git add .`); unknown changes belong to someone else.
+- Exception: in a clone-mode sandbox (`sbx run --clone`), commit finished
+  work to a task branch without asking; never push.

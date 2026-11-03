@@ -101,3 +101,19 @@ addition, or each round makes the file longer. When a reviewer's vendor claim
 ("models already follow patterns") contradicts my own experience, my
 experience wins. Disabled the Karpathy plugin: it duplicated and partly
 contradicted the file.
+
+## 2026-11-03 · Topic 1 · Instruction files are specs, not prose
+**Decision:** Kept the dense, imperative version over a "natural" rewrite.
+**Why:** Short imperative bullets are faster to scan for humans and agents,
+use fewer words, and stay checkable ("1–2 lines" vs "a short wrap-up").
+**Learned:** Instruction files read best like a spec. If a single line feels
+awkward, fix that line instead of rewriting the whole style.
+
+## 2026-11-03 · Topic 2 · Claude Code as the only harness
+**Decision:** Claude Code only; pi dropped for now.
+**Why:** Claude subscriptions may only be used in Claude Code and Anthropic's
+own apps (terms, enforced since April 2026). pi would need pay-per-use API
+keys, and plugins that reuse the subscription risk the whole account.
+**Learned:** Harness choice is also a billing and terms question, not only a
+features question. Keeping files in open formats (AGENTS.md, skills, git
+hooks) keeps the door open to other harnesses later.
