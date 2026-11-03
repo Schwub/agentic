@@ -26,5 +26,6 @@
 - <Branch naming, commit and PR format, attribution policy>
 
 ## Where to look
+- Intended architecture and key decisions: `docs/architecture.md`.
 - Working on <area>: read `<docs/area.md>` first.
 - <Library or API newer than the model's training>: read `<docs/lib/INDEX.md>` before using it.

@@ -6,15 +6,18 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 ## Topics
 
 - [x] 0. Kickoff: repo purpose, name, structure, README, LEARNINGS.md
-- [ ] 1. Context & instructions: AGENTS.md template, global vs project,
+- [x] 1. Context & instructions: AGENTS.md template, global vs project,
         what belongs in it, how it grows
 - [ ] 2. Harness & safety: Claude Code vs pi, models & cost, permissions,
         sandboxing, secrets, integrations (MCP vs CLI); hooks that enforce
         the git rules from personal/AGENTS.md
 - [ ] 3. Workflow loop: explore → plan → implement → verify → review;
-        skills, prompts, subagents; git & PR flow
+        skills, prompts, subagents; git & PR flow; codebase health:
+        review pass per change, architecture-review skill (proposes
+        refactorings), intended architecture in docs/architecture.md,
+        linters and dead-code checks in pre-commit/CI
 - [ ] 4. Tasks & knowledge: Backlog.md vs Obsidian vs alternatives,
-        agent memory across sessions
+        agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
 - [ ] 6. Packaging & reuse: how a project gets the workflow, how

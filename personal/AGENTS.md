@@ -25,8 +25,12 @@ If my request conflicts with a project rule, point out the conflict and ask.
   problems and follow that pattern. If you think it should deviate, say so.
 - Make the smallest change that solves the request. No speculative
   abstractions, options, or error handling for cases that can't happen.
-- Every changed line should trace to the request. Mention unrelated
-  problems; don't fix them.
+- Every changed line should trace to the request.
+- If you notice bugs, risks, duplication, dead code, a simpler approach, or
+  architecture that no longer fits outside the task, list them briefly at
+  the end. Don't fix them unless I ask.
+- When you replace or refactor something, delete the old code path. No
+  compatibility wrappers, fallbacks or unused parameters unless I ask.
 - Remove imports and functions your change made unused; leave pre-existing
   dead code alone.
 - For a non-trivial plan, say whether it is over-engineered,

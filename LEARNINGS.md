@@ -30,3 +30,53 @@ grows from real needs stays small and understandable.
 **Why:** Verification is the most important practice for agents (give
 them a way to check their own work). The rest are needed for a workflow
 that is safe and reusable in any project.
+
+## 2026-11-03 · Topic 1 · One AGENTS.md per project, no CLAUDE.md
+**Decision:** Projects get only an AGENTS.md.
+**Why:** Claude Code reads AGENTS.md natively since v2.1.277 (Sept 2026),
+like Codex, pi and OpenCode. One file, every agent.
+**Watch out:** A CLAUDE.md or CLAUDE.local.md in the project makes Claude
+Code ignore AGENTS.md (setting `claude-md-and-agents-md` loads both).
+**Learned:** Check primary docs; most guides online were already outdated.
+
+## 2026-11-03 · Topic 1 · Judge templates by content, not by name
+**Decision:** Used the viral "Boris Cherny CLAUDE.md" as input, kept ~6 of ~35 rules.
+**Why:** It's a fan compilation (Feb 2026), not his file; the Karpathy
+guidelines weren't written by Karpathy either. Both had one or two good
+ideas (concrete verification, surgical changes) among outdated advice.
+**Learned:** Viral templates borrow authority. Check provenance and evidence.
+
+## 2026-11-03 · Topic 1 · Only write what the agent can't discover
+**Decision:** Short files; project template is facts-first (commands,
+done means, gotchas, boundaries), no overviews or generic advice.
+**Why:** Agents follow these files closely (tools named get used ~1.6x vs ~0),
+but generic content barely moves success and adds ~20% cost (ETH study,
+ICLR 2026). Non-discoverable facts are what helps (Vercel: 53% → 100%).
+**Learned:** Length matters less than relevance: no study found a length cliff.
+
+## 2026-11-03 · Topic 1 · Hard rules need enforcement, not prose
+**Decision:** Rules that must never break get a hook or CI check (→ Topic 2).
+**Why:** Prose rules work "most of the time, not every time" (Anthropic).
+Git hooks and CI are the only enforcement every agent respects.
+
+## 2026-11-03 · Topic 1 · Personal file built from my own frustrations
+**Decision:** ~40 lines: communication, when to ask, scope, verification, git.
+**Why:** Each new rule comes from a real frustration (changes I didn't ask
+for, ignoring patterns, asking too little, long-windedness).
+**Learned:** "Ask based on reversibility" alone wasn't enough. Creating files
+is reversible, but I still want to agree on the approach for bigger work first.
+
+## 2026-11-03 · Topic 1 · Instruction files are maintained, not finished
+**Decision:** Add a rule on the second occurrence of a mistake, review it
+like code, prune at each new model generation.
+**Why:** Files tend to only grow. Instructions compensate for one model's
+weaknesses and go stale with the next.
+
+## 2026-11-03 · Topic 1 · Codebase health in four layers
+**Decision:** Notice (agents list findings, never fix unasked) → review each
+change → periodic architecture-review skill that proposes refactorings →
+linters and dead-code checks in CI. Old code paths get deleted on refactor.
+**Why:** "Is the architecture still good?" is too expensive for every task
+and would cause scope creep. Each layer does what it's good at.
+**Learned:** An agent can only judge architecture against a stated intent,
+so projects need a short docs/architecture.md (→ Topic 3).
