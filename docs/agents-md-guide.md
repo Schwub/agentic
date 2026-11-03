@@ -8,7 +8,7 @@ costs context. Write down only what an agent can't work out from the repo.
 If not, delete it. Delete whole sections that have nothing non-obvious to say.
 
 ## Getting started
-1. Copy `project/AGENTS.md` into the project root.
+1. Start from the blueprint's AGENTS.md template (`mise run init` does this).
 2. Ask an agent to fill in the placeholders by exploring the repo.
 3. Edit the result down by hand. Unedited generated files measurably do worse
    than human-written ones; most of the work is removing lines.
@@ -31,7 +31,7 @@ If not, delete it. Delete whole sections that have nothing non-obvious to say.
 - Personas and generic advice ("be thorough", "write clean code")
 - Tool-specific syntax (`@imports`, plan mode): Claude-only lines go in a
   CLAUDE.md that starts with `@AGENTS.md`
-- Personal preferences: those belong in personal/AGENTS.md
+- Personal preferences: those belong in `.claude/rules/working-agreements.md`
 
 ## Keeping it alive
 - Add a line the second time an agent makes the same mistake, not the first.

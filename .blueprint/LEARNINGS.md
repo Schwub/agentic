@@ -117,3 +117,16 @@ keys, and plugins that reuse the subscription risk the whole account.
 **Learned:** Harness choice is also a billing and terms question, not only a
 features question. Keeping files in open formats (AGENTS.md, skills, git
 hooks) keeps the door open to other harnesses later.
+
+## 2026-11-03 · Topic 2 · From dotfiles to a project blueprint
+**Decision:** The repo becomes `agentic-blueprint`: cloned to start each new
+project, agentic layer included. Working agreements move into the project
+(`.claude/rules/working-agreements.md`); learning material moves to
+`.blueprint/`, removed when a project starts. This reverses "personal and
+project files stay separate".
+**Why:** The goal changed from "my toolbox on every machine" to "every new
+project starts complete". Docker Sandboxes only see project-level config, so
+a self-contained project is the real test that all state lives in config.
+**Learned:** Decisions depend on the goal; when the goal changes, revisit them
+openly instead of working around them. Vision: only for me, agentic layer
+only (no app scaffolding), new projects only, mostly solo.
