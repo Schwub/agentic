@@ -80,3 +80,24 @@ linters and dead-code checks in CI. Old code paths get deleted on refactor.
 and would cause scope creep. Each layer does what it's good at.
 **Learned:** An agent can only judge architecture against a stated intent,
 so projects need a short docs/architecture.md (→ Topic 3).
+
+## 2026-11-03 · Topic 1 · Personal and project files stay separate
+**Decision:** A project-setup skill (built in Topic 3) creates the project
+AGENTS.md from the template; it never copies personal rules into it.
+Personal rules reach Claude via a symlink ~/.claude/CLAUDE.md → personal/AGENTS.md.
+**Why:** Copies get loaded twice, go stale, and leak my preferences into
+shared repos. Claude Code has no global AGENTS.md location, only ~/.claude/CLAUDE.md.
+**Learned:** Native AGENTS.md support in Claude Code is project-level only.
+
+## 2026-11-03 · Topic 1 · Independent reviews of the personal file
+**Decision:** Four independent reviews (one, then three with different lenses:
+red-team simulation, vendor docs & portability, minimalist editor). Stopped
+after the second round; further improvement comes from real use.
+**Why:** Round 1 found serious gaps I had missed (destroying uncommitted work,
+test-gaming, contradicting end-of-turn rules). Round 2 found mostly edge cases
+(headless runs, unread setup scripts, formatters overwriting my work).
+**Learned:** Give reviewers different lenses and require a deletion for every
+addition, or each round makes the file longer. When a reviewer's vendor claim
+("models already follow patterns") contradicts my own experience, my
+experience wins. Disabled the Karpathy plugin: it duplicated and partly
+contradicted the file.
