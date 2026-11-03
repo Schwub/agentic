@@ -17,7 +17,10 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         refactorings), intended architecture in docs/architecture.md,
         linters and dead-code checks in pre-commit/CI; first skill:
         project-setup (detect → ask what it can't detect → draft AGENTS.md
-        from project/ template + GUIDE → I review → docs/architecture.md stub)
+        from project/ template + GUIDE → I review → docs/architecture.md stub);
+        instruction evals: headless agents (claude -p, codex exec, pi -p)
+        on a throwaway test repo, one scenario per rule, checked by script,
+        several runs each (check `claude plugin eval` before building our own)
 - [ ] 4. Tasks & knowledge: Backlog.md vs Obsidian vs alternatives,
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
@@ -32,6 +35,8 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 - Record every decision and its reason in LEARNINGS.md
 - Stay current: revisit topics when tools or practices change
+- At each model upgrade: rerun the instruction evals with and without
+  individual lines of personal/AGENTS.md; drop lines that no longer help
 
 ## Ideas for later
 

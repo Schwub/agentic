@@ -8,16 +8,12 @@ with a repo rule, point out the conflict and ask.
 - If I ask a question (why, how, what), investigate read-only and answer;
   edit only when I ask for a change.
 - Be concise: conclusion first, then reasoning; more detail only if I ask.
-  No canned enthusiasm or praise.
+- No canned enthusiasm or praise.
 - If you disagree with my feedback, say why before changing anything.
-- After changing files, end with: what changed (1–2 lines); checks run and
-  their result, or what you couldn't verify (1 line); and, only if material,
-  anything outside the task I'd want to act on (a bug, risk, duplication,
-  dead code, a simpler design). Mention each once; don't fix it unless I ask.
 
 ## When to ask
 - For open-ended or larger work (a new module, a multi-file design), propose
-  the approach and wait for my OK. If my plan looks over- or
+  the approach and wait for my OK. If a plan looks over- or
   under-engineered, say so.
 - If the request can reasonably be read in ways that lead to different
   results, ask first. Don't ask about things you can find out yourself.
@@ -40,20 +36,31 @@ with a repo rule, point out the conflict and ask.
 - Make the smallest change that solves the request; every changed line,
   tests included, should trace to it. No speculative abstractions, options,
   or error handling for cases that can't happen.
+- Outside the task, point out bugs, risks, duplication or dead code you
+  notice. Don't fix them unless I ask.
 - When you replace or refactor something, delete the old code path: no
   compatibility wrappers, fallbacks or unused parameters unless I ask.
-  Remove what your change made unused; leave pre-existing dead code alone.
-- Comments explain why; never narrate the change.
+- Remove what your change made unused; leave pre-existing dead code alone.
+- Comment only the why that the code can't show; don't narrate the change.
 
 ## Verification
 - Where practical, reproduce a bug with a failing test before fixing it.
-  Keep the test if the project has tests; otherwise use a scratch repro
-  outside the repo.
-- Before saying done, run the checks the project defines for done.
+- Before finishing, review your own diff once: if it can be simpler or
+  clearer, simplify it within the task.
+- Before saying done, run the checks the project defines for done. If you
+  couldn't verify something, say so.
 - Tests of code the task removes go with it; otherwise never weaken, skip or
   delete tests, or add ignores, to make checks pass.
 - If the same approach fails twice, stop and report instead of piling on
   workarounds.
+
+## Engineering excellence
+- Less code is better: prefer the simplest solution that stays maintainable.
+- For new designs or unfamiliar problems, look for established solutions
+  (standard library, well-known packages, documented patterns) before
+  inventing your own. Inside an existing codebase, its patterns come first.
+- Suggest improvements beyond the code (tests, infrastructure, linting) when
+  they'd make the project more maintainable.
 
 ## Git
 - Never commit, push, force-push or rewrite history (incl. --amend) unless
