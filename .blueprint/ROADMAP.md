@@ -21,9 +21,10 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         skills, prompts, subagents; git & PR flow; codebase health:
         review pass per change, architecture-review skill (proposes
         refactorings; manual or scheduled → Topic 5), intended architecture in docs/architecture.md,
-        linters and dead-code checks in pre-commit/CI; first skill:
-        project-setup (detect → ask what it can't detect → draft AGENTS.md
-        from .blueprint/templates/ + docs/agents-md-guide.md → I review → docs/architecture.md stub);
+        linters and dead-code checks in pre-commit/CI; first skills
+        (done, refine in the pilot): kickoff (interview → docs/project.md,
+        docs/architecture.md for products) and project-setup (app, check:*
+        tasks, AGENTS.md from the template and guide bundled in the skill);
         instruction evals: headless agents (claude -p)
         on a throwaway test repo, one scenario per rule, checked by script,
         several runs each (check `claude plugin eval` before building our own);
@@ -59,8 +60,6 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 - Verify hands-on that sbx only sees project-level config and that
   `sbx run --clone claude .` works; the restructure depends on it. If a kit
   can carry personal config, do the working agreements belong in the project?
-- The project-setup skill (Topic 3) fills the placeholders `init` leaves in
-  AGENTS.md; should `docs/agents-md-guide.md` move into that skill?
 - Push policy: working agreements say never push from a sandbox; Topic 6
   plans a token with contents + PR rights.
 - Environments: how does an agent know it is in a clone-mode sandbox? What

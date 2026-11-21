@@ -34,10 +34,9 @@ In the agent, run the kickoff skill, then the project-setup skill.
 | Path | What |
 |---|---|
 | `AGENTS.md` | Project instructions for agents, then my working agreements |
-| `.agents/skills/` | Skills for any harness: kickoff, project-setup; linked from `.claude/skills/` |
+| `.agents/skills/` | Skills for any harness: kickoff, project-setup (with the AGENTS.md template and guide); linked from `.claude/skills/` |
 | `.agents/guard.sh` | Blocks commands that break the Git rules; called by harness hooks |
 | `.claude/settings.json` | Claude Code adapter: guard hook, `.env` read rules |
 | `mise.toml` | Tasks and tool versions |
 | `.github/workflows/check.yml` | CI: `mise run check` on every push and pull request |
-| `docs/agents-md-guide.md` | How to write and maintain AGENTS.md |
-| `.blueprint/` | Roadmap, decision log, research, templates; removed per project |
+| `.blueprint/` | Roadmap, decision log, research, `init`; removed per project |

@@ -13,8 +13,8 @@ agentic layer included. Work here improves that layer; there is no app.
 - New skills go in `.agents/skills/<name>/SKILL.md` (Agent Skills standard), linked into Claude Code with `ln -s ../../.agents/skills/<name> .claude/skills/<name>`; no Claude-only frontmatter.
 
 ## Where to look
-- Roadmap, decision log, research, templates: `.blueprint/` (removed when a project starts)
-- How to write and maintain AGENTS.md: `docs/agents-md-guide.md`
+- Roadmap, decision log, research, init: `.blueprint/` (removed when a project starts)
+- How to write and maintain AGENTS.md: `.agents/skills/project-setup/agents-md-guide.md`
 
 # Working agreements
 

@@ -14,7 +14,7 @@ name=${1:-$(basename "$PWD")}
 [ -z "$(git status --porcelain)" ] || { echo "init: uncommitted changes, aborting" >&2; exit 1; }
 
 {
-  cat .blueprint/templates/AGENTS.md
+  cat .agents/skills/project-setup/AGENTS.template.md
   echo
   sed -n '/^# Working agreements$/,$p' AGENTS.md
 } > AGENTS.md.new
@@ -22,6 +22,7 @@ mv AGENTS.md.new AGENTS.md
 
 printf '# %s\n\nWhat and why: [docs/project.md](docs/project.md). Agent setup: [AGENTS.md](AGENTS.md).\n' "$name" > README.md
 
+mkdir -p docs
 cat > docs/blueprint-feedback.md <<'EOF'
 # Blueprint feedback
 
@@ -36,4 +37,4 @@ mv mise.toml.new mise.toml
 git rm -rq .blueprint
 git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md
 git commit -q -m "Init $name from the blueprint"
-echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill."
+echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill, then project-setup."

@@ -39,6 +39,9 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 ! grep -q 'init\|Blueprint only' mise.toml || fail "blueprint-only tasks left in mise.toml"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
+for s in kickoff project-setup; do
+  [ -f ".claude/skills/$s/SKILL.md" ] || fail "skill $s not reachable from .claude/skills/"
+done
 
 # Init must refuse anything that isn't a fresh template repo, such as the blueprint itself.
 fresh_repo "$tmp/blueprint"

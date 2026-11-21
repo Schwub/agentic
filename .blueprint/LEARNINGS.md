@@ -255,3 +255,18 @@ Overviews don't belong in AGENTS.md, so the answers go to `docs/`.
 **Learned:** Claude Code reads skills only from `.claude/skills/`; pi reads
 `.agents/skills/`. Skills live in `.agents/skills/` with a per-skill symlink,
 which Claude Code's docs explicitly support.
+
+## 2026-11-21 · Topic 3 · Project-setup skill owns the AGENTS.md template and guide
+**Decision:** A `project-setup` skill runs after kickoff: it creates the app
+with the stack's generator, adds one `check:<name>` mise task per check,
+fills in the AGENTS.md placeholders and runs every command it writes down.
+The template and the guide moved into the skill's folder; `init` reads the
+template from there. Small projects get the linter and tests; products add
+formatting, type checks and a build.
+**Why:** The instructions and the files they use stay in one place and
+survive `init`, which removes `.blueprint/`. Tool installs outside the repo
+still need my OK, so the skill proposes pinning tools in `mise.toml`, which
+gives the sandbox and CI the same versions.
+**Learned:** Both skills end by asking for a note in
+`docs/blueprint-feedback.md`, so feedback doesn't depend on the agent
+remembering one line in the working agreements.
