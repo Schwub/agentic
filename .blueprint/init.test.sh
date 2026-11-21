@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs init on a throwaway copy of the working tree, as if just created from the template.
+# Runs init on throwaway copies of the working tree, as if just created from the template.
 set -eu
 src=$(cd "$(dirname "$0")/.." && pwd)
 tmp=$(mktemp -d)
@@ -9,13 +9,18 @@ export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
 
 fail() { echo "FAIL: $1" >&2; exit 1; }
 
+# A one-commit repo with the working tree's files, like one made from the template.
+fresh_repo() {
+  mkdir "$1"
+  (cd "$src" && git ls-files -z | tar --null -T - -cf -) | tar -xf - -C "$1"
+  git -C "$1" init -q -b main
+  git -C "$1" add .
+  git -C "$1" commit -q -m "Initial commit"
+}
+
 repo="$tmp/my-app"
-mkdir "$repo"
-(cd "$src" && git ls-files -z | tar --null -T - -cf -) | tar -xf - -C "$repo"
+fresh_repo "$repo"
 cd "$repo"
-git init -q -b main
-git add .
-git commit -q -m "Initial commit"
 
 touch dirty
 .blueprint/init.sh >/dev/null 2>&1 && fail "init ran with uncommitted changes"
@@ -35,7 +40,10 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
 
-.blueprint/init.sh >/dev/null 2>&1 && fail "init ran twice"
-git -C "$src" rev-list --count HEAD | grep -qx 1 && fail "source repo has one commit"
-(cd "$src" && .blueprint/init.sh >/dev/null 2>&1) && fail "init ran in the blueprint"
+# Init must refuse anything that isn't a fresh template repo, such as the blueprint itself.
+fresh_repo "$tmp/blueprint"
+git -C "$tmp/blueprint" commit -q --allow-empty -m "Second commit"
+"$tmp/blueprint/.blueprint/init.sh" >/dev/null 2>&1 && fail "init ran in a repo with history"
+git clone -q --depth 1 "file://$tmp/blueprint" "$tmp/shallow"
+"$tmp/shallow/.blueprint/init.sh" >/dev/null 2>&1 && fail "init ran in a shallow clone"
 echo "init tests passed"

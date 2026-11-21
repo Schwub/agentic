@@ -8,8 +8,9 @@ cd "$(dirname "$0")/.."
 name=${1:-$(basename "$PWD")}
 
 # A repo created from the template has exactly one commit; the blueprint
-# itself has many, so this also stops init from running there.
-[ "$(git rev-list --count HEAD)" = 1 ] || { echo "init: run this in a repo just created from the template (gh repo create --template)" >&2; exit 1; }
+# itself has many, so this also stops init from running there. A shallow
+# clone of the blueprint shows one commit too, hence the second test.
+[ "$(git rev-list --count HEAD)" = 1 ] && [ "$(git rev-parse --is-shallow-repository)" = false ] || { echo "init: run this in a repo just created from the template (gh repo create --template)" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "init: uncommitted changes, aborting" >&2; exit 1; }
 
 {

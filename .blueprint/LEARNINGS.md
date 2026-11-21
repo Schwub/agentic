@@ -236,6 +236,9 @@ are GitHub's built-in way. The script got shorter and no longer deletes
 history.
 **Lost:** The project no longer records which blueprint commit it came from
 (a template copies content, not history). Add it back when updates need it.
+**Caught by CI:** a shallow clone (as in GitHub Actions) also shows one
+commit, so init checks for that too. The init test builds every case from
+throwaway repos; it never runs init against the real checkout.
 **Learned:** `mise` task `depends` accepts globs: `check` runs every
 `check:*` task, so projects add checks without editing `check`, and init
 strips the blueprint-only `check:init` with the rest of the blueprint section.
