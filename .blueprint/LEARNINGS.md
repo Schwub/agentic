@@ -216,3 +216,11 @@ blueprint. No automatic issues or PRs against the blueprint.
 "always update" contradicts "add a rule on the second occurrence". A token
 that lets every project sandbox write to the repo all future projects start
 from is too much reach.
+
+## 2026-11-21 · Topic 3 · CI runs `mise run check`, nothing else
+**Decision:** One GitHub Actions workflow: checkout, install mise, `mise run
+check`, on every push and pull request, read-only token. It ships into every
+project; projects extend `check`, not the workflow.
+**Why:** CI is the one gate every harness and every human passes. Keeping
+the logic in the mise task means local and CI checks can't drift.
+**Alternatives:** Per-stack workflows (belong to the project, not the blueprint).

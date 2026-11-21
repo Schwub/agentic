@@ -34,5 +34,6 @@ After `init`, fill in the placeholders in `AGENTS.md`
 | `.agents/guard.sh` | Blocks commands that break the Git rules; called by harness hooks |
 | `.claude/settings.json` | Claude Code adapter: guard hook, `.env` read rules |
 | `mise.toml` | Tasks and tool versions |
+| `.github/workflows/check.yml` | CI: `mise run check` on every push and pull request |
 | `docs/agents-md-guide.md` | How to write and maintain AGENTS.md |
 | `.blueprint/` | Roadmap, decision log, research, templates; removed per project |
