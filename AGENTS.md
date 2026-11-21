@@ -72,6 +72,9 @@ conflict and ask.
   delete tests, or add ignores, to make checks pass.
 - If the same approach fails twice, stop and report instead of piling on
   workarounds.
+- Before finishing: if a working agreement or skill misled you or was
+  missing, or a skill you built would help other projects, add a short note
+  to `docs/blueprint-feedback.md`.
 
 ## Engineering excellence
 - Less code is better: prefer the simplest solution that stays maintainable.
@@ -80,8 +83,6 @@ conflict and ask.
   inventing your own. Inside an existing codebase, its patterns come first.
 - Suggest improvements beyond the code (tests, infrastructure, linting) when
   they'd make the project more maintainable.
-- If a rule in this section misled you or was missing, or a skill you built
-  would help other projects, add a short note to `docs/blueprint-feedback.md`.
 
 ## Git
 - Never commit, push, force-push or rewrite history (incl. --amend) unless
