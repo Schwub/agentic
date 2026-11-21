@@ -44,6 +44,22 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         widget tests, codegen); iOS/Android builds and device tests on the host;
         hands-on sbx checks: login persistence, .env visibility, kit loading
 
+## Open questions (review 2026-11-21)
+
+- Pilot earlier? Minimal `mise run init` + pilot right after Topic 2, before
+  designing Topics 3–6 without a real project.
+- Verify hands-on that sbx only sees project-level config and that
+  `sbx run --clone claude .` works; the restructure depends on it. If a kit
+  can carry personal config, do the working agreements belong in the project?
+- Template vs init: `init` removes `.blueprint/`, but the project-setup skill
+  needs `.blueprint/templates/` afterwards. Move template and guide into the skill?
+- Push policy: working agreements say never push from a sandbox; Topic 6
+  plans a token with contents + PR rights.
+- Environments: how does an agent know it is in a clone-mode sandbox? What
+  applies in cloud sessions, whose harness says commit and push?
+- How do working-agreement changes reach existing projects (copies go stale)?
+- Repo is named `agentic`, README says `agentic-blueprint`.
+
 ## Ongoing
 
 - Record every decision and its reason in LEARNINGS.md

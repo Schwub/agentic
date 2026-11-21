@@ -1,7 +1,7 @@
 # Personal working agreements
 
-My defaults for every project. Repo-level AGENTS.md/CLAUDE.md files override
-them, except the "always ask" list and the Git rules. If my request conflicts
+My defaults, copied into every project from the blueprint. The project's
+AGENTS.md overrides them, except the "always ask" list and the Git rules. If my request conflicts
 with a repo rule, point out the conflict and ask.
 
 ## Communication

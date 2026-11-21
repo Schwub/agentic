@@ -8,6 +8,7 @@ we considered, and what we learned. Newest at the bottom.
 **Why:** Personal config (how I work, everywhere) lives in my home folder;
 project config (how this project works, for anyone) lives in each repo.
 They are installed differently and change for different reasons.
+**Superseded:** by "From dotfiles to a project blueprint" (Topic 2).
 **Learned:** Mixing them is a common mistake: personal preferences leak
 into shared repos, project rules end up global.
 
@@ -85,6 +86,8 @@ so projects need a short docs/architecture.md (→ Topic 3).
 **Decision:** A project-setup skill (built in Topic 3) creates the project
 AGENTS.md from the template; it never copies personal rules into it.
 Personal rules reach Claude via a symlink ~/.claude/CLAUDE.md → personal/AGENTS.md.
+**Superseded:** the symlink and the separation, by "From dotfiles to a project
+blueprint" (Topic 2). The skill still never copies personal rules into AGENTS.md.
 **Why:** Copies get loaded twice, go stale, and leak my preferences into
 shared repos. Claude Code has no global AGENTS.md location, only ~/.claude/CLAUDE.md.
 **Learned:** Native AGENTS.md support in Claude Code is project-level only.
@@ -130,3 +133,17 @@ a self-contained project is the real test that all state lives in config.
 **Learned:** Decisions depend on the goal; when the goal changes, revisit them
 openly instead of working around them. Vision: only for me, agentic layer
 only (no app scaffolding), new projects only, mostly solo.
+
+## 2026-11-21 · Topic 2 · Setup review: deny rules are a net, not a wall
+**Decision:** Fixed the clear defects (`.env.example` was git-ignored,
+`settings.local.json` and `CLAUDE.local.md` were not; force-push with a remote
+name and `git add -A`/`.` were not denied). Everything that needs argument
+parsing (`git -C`, `bash -c`, `commit -n`, `+refspec`, stash) waits for a
+PreToolUse hook. Structural questions went to the roadmap as open questions.
+**Why:** Claude Code's docs call Bash patterns that constrain arguments
+"fragile" and point to hooks and the sandbox. Read deny rules stop the Read
+tool and `cat`, not `grep -r` or scripts.
+**Learned:** Deny rules hold even in bypass-permissions mode, so they work in
+the sandbox. Verify config claims against the docs: `Read(!.env.example)`
+looked wrong and is valid. A review should also check the plan's order, not
+only the files: the pilot was last although real use is what teaches most.
