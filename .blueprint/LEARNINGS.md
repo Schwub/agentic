@@ -183,3 +183,18 @@ grep, so it needs no jq, Python or Node in a sandbox.
 a blocked command is blocked too. My own test command was denied by the old
 deny patterns because it contained the test cases; tests live in a file now.
 It cannot enforce "never commit unless I ask": no script knows what I asked.
+
+## 2026-11-21 · Topic 6 · Minimal init, built early
+**Decision:** `mise run init` (`.blueprint/init.sh`) puts the template above
+the working agreements in AGENTS.md, writes a README stub, removes
+`.blueprint/` and its own task, and starts a fresh history whose first commit
+names the blueprint commit it came from. It refuses to run with uncommitted
+or unpushed work. Filling the placeholders stays manual until the
+project-setup skill exists.
+**Why:** The pilot needs it, and real use teaches more than more design.
+Init applying the template settles "template vs init": the skill later
+edits AGENTS.md in place and needs nothing from `.blueprint/`.
+**Learned:** Recording the source commit costs one line and keeps every
+update mechanism possible. A blueprint is workshop and product in one repo,
+so the init script must protect the workshop: it deletes only what the
+remote still has.

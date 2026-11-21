@@ -19,11 +19,12 @@ decision and why it was made.
 
 ```sh
 git clone <this repo> my-app && cd my-app
+mise run init     # project AGENTS.md and README, no .blueprint/, fresh history
 mise run agent    # Claude Code in a sandbox, on a private clone
 ```
 
-`mise run init` (fresh history, project name, removing `.blueprint/`) is
-coming in Topic 6.
+After `init`, fill in the placeholders in `AGENTS.md`
+(see [docs/agents-md-guide.md](docs/agents-md-guide.md)).
 
 ## Layout
 

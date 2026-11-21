@@ -33,8 +33,8 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
-- [ ] 6. Blueprint lifecycle: `mise run init` (fresh history, project name,
-        remove .blueprint/), how improvements flow back (blueprint as git
+- [ ] 6. Blueprint lifecycle: `mise run init` (minimal version done: fresh
+        history, project name, template AGENTS.md, remove .blueprint/), how improvements flow back (blueprint as git
         remote vs copier), publishing to GitHub; GitHub ruleset on main
         (PR only, CI required, no force-push/deletion) applied via `gh`;
         fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
@@ -48,13 +48,13 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 ## Open questions (review 2026-11-21)
 
-- Pilot earlier? Minimal `mise run init` + pilot right after Topic 2, before
+- Pilot earlier? Minimal `mise run init` exists; start the pilot before
   designing Topics 3–6 without a real project.
 - Verify hands-on that sbx only sees project-level config and that
   `sbx run --clone claude .` works; the restructure depends on it. If a kit
   can carry personal config, do the working agreements belong in the project?
-- Template vs init: `init` removes `.blueprint/`, but the project-setup skill
-  needs `.blueprint/templates/` afterwards. Move template and guide into the skill?
+- The project-setup skill (Topic 3) fills the placeholders `init` leaves in
+  AGENTS.md; should `docs/agents-md-guide.md` move into that skill?
 - Push policy: working agreements say never push from a sandbox; Topic 6
   plans a token with contents + PR rights.
 - Environments: how does an agent know it is in a clone-mode sandbox? What
