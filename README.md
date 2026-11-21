@@ -34,6 +34,7 @@ In the agent, run the kickoff skill, then the project-setup skill.
 | Path | What |
 |---|---|
 | `AGENTS.md` | Project instructions for agents, then my working agreements |
+| `.agents/skills/` | Skills for any harness: kickoff, project-setup; linked from `.claude/skills/` |
 | `.agents/guard.sh` | Blocks commands that break the Git rules; called by harness hooks |
 | `.claude/settings.json` | Claude Code adapter: guard hook, `.env` read rules |
 | `mise.toml` | Tasks and tool versions |

@@ -13,6 +13,7 @@
 ## Conventions
 - <Where this repo differs from common defaults> (<short reason>).
 - New <kind of code> follows `<path/to/exemplar>`.
+- New skills go in `.agents/skills/<name>/SKILL.md` (Agent Skills standard), linked into Claude Code with `ln -s ../../.agents/skills/<name> .claude/skills/<name>`; no Claude-only frontmatter.
 
 ## Gotchas
 - <Misleading code, e.g. a live legacy folder that shouldn't be copied>

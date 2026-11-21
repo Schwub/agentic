@@ -239,3 +239,16 @@ history.
 **Learned:** `mise` task `depends` accepts globs: `check` runs every
 `check:*` task, so projects add checks without editing `check`, and init
 strips the blueprint-only `check:init` with the rest of the blueprint section.
+
+## 2026-11-21 · Topic 3 · Kickoff skill: interview first, one skill for all sizes
+**Decision:** A `kickoff` skill interviews me and writes `docs/project.md`,
+plus `docs/architecture.md` for products. It first settles whether the
+project is small (one-off, prototype) or a product and asks accordingly.
+It challenges vague answers and records "don't know" as open questions.
+**Why:** The same blueprint serves small one-off projects and full products;
+one skill with two depths beats two skills that drift apart. Anthropic's
+advice for unclear work is interview → spec → implement in a fresh session.
+Overviews don't belong in AGENTS.md, so the answers go to `docs/`.
+**Learned:** Claude Code reads skills only from `.claude/skills/`; pi reads
+`.agents/skills/`. Skills live in `.agents/skills/` with a per-skill symlink,
+which Claude Code's docs explicitly support.

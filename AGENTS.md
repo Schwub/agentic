@@ -10,6 +10,7 @@ agentic layer included. Work here improves that layer; there is no app.
 ## Conventions
 - Keep the blueprint stack-agnostic; stack-specific setup happens per project.
 - Record every decision and its reason in `.blueprint/LEARNINGS.md`.
+- New skills go in `.agents/skills/<name>/SKILL.md` (Agent Skills standard), linked into Claude Code with `ln -s ../../.agents/skills/<name> .claude/skills/<name>`; no Claude-only frontmatter.
 
 ## Where to look
 - Roadmap, decision log, research, templates: `.blueprint/` (removed when a project starts)
