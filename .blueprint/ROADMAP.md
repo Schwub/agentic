@@ -25,14 +25,17 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         instruction evals: headless agents (claude -p)
         on a throwaway test repo, one scenario per rule, checked by script,
         several runs each (check `claude plugin eval` before building our own);
-        uniform project commands via mise tasks (`mise run test`, `mise run check`)
+        uniform project commands via mise tasks (`mise run test`, `mise run check`);
+        CI (`mise run check` on every push) as the main quality gate
 - [ ] 4. Tasks & knowledge: Backlog.md vs Obsidian vs alternatives,
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
 - [ ] 6. Blueprint lifecycle: `mise run init` (fresh history, project name,
         remove .blueprint/), how improvements flow back (blueprint as git
-        remote vs copier), publishing to GitHub; `mise bootstrap` for the host
+        remote vs copier), publishing to GitHub; GitHub ruleset on main
+        (PR only, CI required, no force-push/deletion) applied via `gh`;
+        fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
         machine (packages, ~/.claude link), dry-run first, tested in a
         disposable sbx sandbox
 - [ ] 7. Pilot project: clone the blueprint, create a Flutter app, feed lessons back;
