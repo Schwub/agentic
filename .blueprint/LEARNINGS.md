@@ -224,3 +224,49 @@ project; projects extend `check`, not the workflow.
 **Why:** CI is the one gate every harness and every human passes. Keeping
 the logic in the mise task means local and CI checks can't drift.
 **Alternatives:** Per-stack workflows (belong to the project, not the blueprint).
+
+## 2026-11-21 · Topic 6 · Projects start from a GitHub template
+**Decision:** agentic is a GitHub template repository. `gh repo create
+--template` creates the project with a fresh one-commit history; `init` then
+only edits files and commits. It refuses to run unless the repo has exactly
+one commit, which also keeps it out of the blueprint. Replaces the clone,
+delete `.git`, re-init version.
+**Why:** Starting without cloning the blueprint was the goal, and templates
+are GitHub's built-in way. The script got shorter and no longer deletes
+history.
+**Lost:** The project no longer records which blueprint commit it came from
+(a template copies content, not history). Add it back when updates need it.
+**Caught by CI:** a shallow clone (as in GitHub Actions) also shows one
+commit, so init checks for that too. The init test builds every case from
+throwaway repos; it never runs init against the real checkout.
+**Learned:** `mise` task `depends` accepts globs: `check` runs every
+`check:*` task, so projects add checks without editing `check`, and init
+strips the blueprint-only `check:init` with the rest of the blueprint section.
+
+## 2026-11-21 · Topic 3 · Kickoff skill: interview first, one skill for all sizes
+**Decision:** A `kickoff` skill interviews me and writes `docs/project.md`,
+plus `docs/architecture.md` for products. It first settles whether the
+project is small (one-off, prototype) or a product and asks accordingly.
+It challenges vague answers and records "don't know" as open questions.
+**Why:** The same blueprint serves small one-off projects and full products;
+one skill with two depths beats two skills that drift apart. Anthropic's
+advice for unclear work is interview → spec → implement in a fresh session.
+Overviews don't belong in AGENTS.md, so the answers go to `docs/`.
+**Learned:** Claude Code reads skills only from `.claude/skills/`; pi reads
+`.agents/skills/`. Skills live in `.agents/skills/` with a per-skill symlink,
+which Claude Code's docs explicitly support.
+
+## 2026-11-21 · Topic 3 · Project-setup skill owns the AGENTS.md template and guide
+**Decision:** A `project-setup` skill runs after kickoff: it creates the app
+with the stack's generator, adds one `check:<name>` mise task per check,
+fills in the AGENTS.md placeholders and runs every command it writes down.
+The template and the guide moved into the skill's folder; `init` reads the
+template from there. Small projects get the linter and tests; products add
+formatting, type checks and a build.
+**Why:** The instructions and the files they use stay in one place and
+survive `init`, which removes `.blueprint/`. Tool installs outside the repo
+still need my OK, so the skill proposes pinning tools in `mise.toml`, which
+gives the sandbox and CI the same versions.
+**Learned:** Both skills end by asking for a note in
+`docs/blueprint-feedback.md`, so feedback doesn't depend on the agent
+remembering one line in the working agreements.

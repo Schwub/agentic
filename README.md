@@ -17,23 +17,26 @@ decision and why it was made.
 
 ## Using it
 
+Once: mark this repository as a template (GitHub → Settings → General).
+Then, for each new project:
+
 ```sh
-git clone <this repo> my-app && cd my-app
-mise run init     # project AGENTS.md and README, no .blueprint/, fresh history
+gh repo create my-app --private --template Schwub/agentic --clone
+cd my-app && mise trust && mise run init   # project AGENTS.md, README, no .blueprint/
+git push
 mise run agent    # Claude Code in a sandbox, on a private clone
 ```
 
-After `init`, fill in the placeholders in `AGENTS.md`
-(see [docs/agents-md-guide.md](docs/agents-md-guide.md)).
+In the agent, run the kickoff skill, then the project-setup skill.
 
 ## Layout
 
 | Path | What |
 |---|---|
 | `AGENTS.md` | Project instructions for agents, then my working agreements |
+| `.agents/skills/` | Skills for any harness: kickoff, project-setup (with the AGENTS.md template and guide); linked from `.claude/skills/` |
 | `.agents/guard.sh` | Blocks commands that break the Git rules; called by harness hooks |
 | `.claude/settings.json` | Claude Code adapter: guard hook, `.env` read rules |
 | `mise.toml` | Tasks and tool versions |
 | `.github/workflows/check.yml` | CI: `mise run check` on every push and pull request |
-| `docs/agents-md-guide.md` | How to write and maintain AGENTS.md |
-| `.blueprint/` | Roadmap, decision log, research, templates; removed per project |
+| `.blueprint/` | Roadmap, decision log, research, `init`; removed per project |

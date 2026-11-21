@@ -21,9 +21,10 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         skills, prompts, subagents; git & PR flow; codebase health:
         review pass per change, architecture-review skill (proposes
         refactorings; manual or scheduled → Topic 5), intended architecture in docs/architecture.md,
-        linters and dead-code checks in pre-commit/CI; first skill:
-        project-setup (detect → ask what it can't detect → draft AGENTS.md
-        from .blueprint/templates/ + docs/agents-md-guide.md → I review → docs/architecture.md stub);
+        linters and dead-code checks in pre-commit/CI; first skills
+        (done, refine in the pilot): kickoff (interview → docs/project.md,
+        docs/architecture.md for products) and project-setup (app, check:*
+        tasks, AGENTS.md from the template and guide bundled in the skill);
         instruction evals: headless agents (claude -p)
         on a throwaway test repo, one scenario per rule, checked by script,
         several runs each (check `claude plugin eval` before building our own);
@@ -33,8 +34,9 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
-- [ ] 6. Blueprint lifecycle: `mise run init` (minimal version done: fresh
-        history, project name, template AGENTS.md, remove .blueprint/), how improvements flow back (blueprint as git
+- [ ] 6. Blueprint lifecycle: `mise run init` (done: repo from the GitHub
+        template, then init swaps in template AGENTS.md, README, feedback file,
+        removes .blueprint/; tested in CI), how improvements flow back (blueprint as git
         remote vs copier); feedback from projects: a harvest task or skill in
         the blueprint that reads the projects' `docs/blueprint-feedback.md`,
         merges duplicates, checks them against LEARNINGS.md and proposes
@@ -45,7 +47,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
         machine (packages, ~/.claude link), dry-run first, tested in a
         disposable sbx sandbox
-- [ ] 7. Pilot project: clone the blueprint, create a Flutter app, feed lessons back;
+- [ ] 7. Pilot project: create a repo from the template, create a Flutter app, feed lessons back;
         note every line of the working agreements in AGENTS.md an agent misreads or ignores;
         Flutter app: verify Flutter on Linux arm64 in sbx (analyze, unit and
         widget tests, codegen); iOS/Android builds and device tests on the host;
@@ -53,13 +55,11 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 ## Open questions (review 2026-11-21)
 
-- Pilot earlier? Minimal `mise run init` exists; start the pilot before
-  designing Topics 3–6 without a real project.
+- Pilot earlier? `init`, kickoff and project-setup exist; start the pilot
+  before designing Topics 3–6 without a real project.
 - Verify hands-on that sbx only sees project-level config and that
   `sbx run --clone claude .` works; the restructure depends on it. If a kit
   can carry personal config, do the working agreements belong in the project?
-- The project-setup skill (Topic 3) fills the placeholders `init` leaves in
-  AGENTS.md; should `docs/agents-md-guide.md` move into that skill?
 - Push policy: working agreements say never push from a sandbox; Topic 6
   plans a token with contents + PR rights.
 - Environments: how does an agent know it is in a clone-mode sandbox? What

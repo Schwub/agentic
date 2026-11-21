@@ -8,9 +8,9 @@ costs context. Write down only what an agent can't work out from the repo.
 If not, delete it. Delete whole sections that have nothing non-obvious to say.
 
 ## Getting started
-1. Replace the project sections of AGENTS.md (everything above "Working
-   agreements") with the blueprint's template (`mise run init` does this).
-2. Ask an agent to fill in the placeholders by exploring the repo.
+1. `mise run init` puts the template ([AGENTS.template.md](AGENTS.template.md))
+   above the "Working agreements" section.
+2. The project-setup skill fills in the placeholders by exploring the repo.
 3. Edit the result down by hand. Unedited generated files measurably do worse
    than human-written ones; most of the work is removing lines.
 
