@@ -9,7 +9,7 @@ name=${1:-$(basename "$PWD")}
 # Everything deleted below must still exist on the remote.
 [ -z "$(git status --porcelain)" ] || { echo "init: uncommitted changes, aborting" >&2; exit 1; }
 [ -n "$(git branch -r --contains HEAD)" ] || { echo "init: HEAD is not pushed, aborting" >&2; exit 1; }
-source=$(git rev-parse --short HEAD)
+source=$(basename "$(git remote get-url origin)" .git)@$(git rev-parse --short HEAD)
 
 {
   cat .blueprint/templates/AGENTS.md
@@ -27,5 +27,5 @@ mv mise.toml.new mise.toml
 rm -rf .blueprint .git
 git init -q -b main
 git add .
-git commit -q -m "Start $name from agentic-blueprint@$source"
+git commit -q -m "Start $name from $source"
 echo "Created project '$name'. Next: fill in the placeholders in AGENTS.md (see docs/agents-md-guide.md)."
