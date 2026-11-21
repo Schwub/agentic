@@ -28,7 +28,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         on a throwaway test repo, one scenario per rule, checked by script,
         several runs each (check `claude plugin eval` before building our own);
         uniform project commands via mise tasks (`mise run test`, `mise run check`);
-        CI (`mise run check` on every push) as the main quality gate
+        CI (`mise run check` on every push) as the main quality gate (done)
 - [ ] 4. Tasks & knowledge: Backlog.md vs Obsidian vs alternatives,
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
