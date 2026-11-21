@@ -35,7 +35,12 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
 - [ ] 6. Blueprint lifecycle: `mise run init` (minimal version done: fresh
         history, project name, template AGENTS.md, remove .blueprint/), how improvements flow back (blueprint as git
-        remote vs copier), publishing to GitHub; GitHub ruleset on main
+        remote vs copier); feedback from projects: a harvest task or skill in
+        the blueprint that reads the projects' `docs/blueprint-feedback.md`,
+        merges duplicates, checks them against LEARNINGS.md and proposes
+        changes; optional `mise run feedback` in a project, run by me on the
+        host, that opens one blueprint issue from the notes file (no token in
+        a sandbox); publishing to GitHub; GitHub ruleset on main
         (PR only, CI required, no force-push/deletion) applied via `gh`;
         fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
         machine (packages, ~/.claude link), dry-run first, tested in a
