@@ -80,6 +80,8 @@ conflict and ask.
   inventing your own. Inside an existing codebase, its patterns come first.
 - Suggest improvements beyond the code (tests, infrastructure, linting) when
   they'd make the project more maintainable.
+- If a rule in this section misled you or was missing, or a skill you built
+  would help other projects, add a short note to `docs/blueprint-feedback.md`.
 
 ## Git
 - Never commit, push, force-push or rewrite history (incl. --amend) unless
@@ -91,3 +93,6 @@ conflict and ask.
   (never `git add -A` or `git add .`); unknown changes belong to someone else.
 - Exception: in a clone-mode sandbox (`sbx run --clone`), commit finished
   work to a task branch without asking; never push.
+- Exception: in a cloud session (e.g. Claude Code on the web), commit finished
+  work to the session's branch and push it without asking; never push to
+  another branch.

@@ -198,3 +198,21 @@ edits AGENTS.md in place and needs nothing from `.blueprint/`.
 update mechanism possible. A blueprint is workshop and product in one repo,
 so the init script must protect the workshop: it deletes only what the
 remote still has.
+
+## 2026-11-21 · Topic 2 · Cloud sessions may commit and push their branch
+**Decision:** New Git exception: in a cloud session, agents commit finished
+work to the session's branch and push it without asking.
+**Why:** The cloud harness asks for exactly that (its stop hook fired five
+times in one session) and the container is temporary, so unpushed work is
+lost. The branch is the review point; main stays protected by me.
+**Learned:** Every environment an agent runs in (host, sandbox, cloud) needs
+its own line in the Git rules, or the harness and my rules contradict.
+
+## 2026-11-21 · Topic 6 · Feedback flows back as notes, not as edits
+**Decision:** Agents note misleading or missing rules and reusable skills in
+the project's `docs/blueprint-feedback.md`. I decide what moves to the
+blueprint. No automatic issues or PRs against the blueprint.
+**Why:** A project agent can't reach the blueprint, sees one case only, and
+"always update" contradicts "add a rule on the second occurrence". A token
+that lets every project sandbox write to the repo all future projects start
+from is too much reach.
