@@ -8,6 +8,7 @@ we considered, and what we learned. Newest at the bottom.
 **Why:** Personal config (how I work, everywhere) lives in my home folder;
 project config (how this project works, for anyone) lives in each repo.
 They are installed differently and change for different reasons.
+**Superseded:** by "From dotfiles to a project blueprint" (Topic 2).
 **Learned:** Mixing them is a common mistake: personal preferences leak
 into shared repos, project rules end up global.
 
@@ -85,6 +86,8 @@ so projects need a short docs/architecture.md (→ Topic 3).
 **Decision:** A project-setup skill (built in Topic 3) creates the project
 AGENTS.md from the template; it never copies personal rules into it.
 Personal rules reach Claude via a symlink ~/.claude/CLAUDE.md → personal/AGENTS.md.
+**Superseded:** the symlink and the separation, by "From dotfiles to a project
+blueprint" (Topic 2). The skill still never copies personal rules into AGENTS.md.
 **Why:** Copies get loaded twice, go stale, and leak my preferences into
 shared repos. Claude Code has no global AGENTS.md location, only ~/.claude/CLAUDE.md.
 **Learned:** Native AGENTS.md support in Claude Code is project-level only.
@@ -114,6 +117,7 @@ awkward, fix that line instead of rewriting the whole style.
 **Why:** Claude subscriptions may only be used in Claude Code and Anthropic's
 own apps (terms, enforced since April 2026). pi would need pay-per-use API
 keys, and plugins that reuse the subscription risk the whole account.
+**Superseded:** by "Harness-agnostic" (2026-11-21); the billing point stands.
 **Learned:** Harness choice is also a billing and terms question, not only a
 features question. Keeping files in open formats (AGENTS.md, skills, git
 hooks) keeps the door open to other harnesses later.
@@ -130,3 +134,85 @@ a self-contained project is the real test that all state lives in config.
 **Learned:** Decisions depend on the goal; when the goal changes, revisit them
 openly instead of working around them. Vision: only for me, agentic layer
 only (no app scaffolding), new projects only, mostly solo.
+
+## 2026-11-21 · Topic 2 · Setup review: deny rules are a net, not a wall
+**Decision:** Fixed the clear defects (`.env.example` was git-ignored,
+`settings.local.json` and `CLAUDE.local.md` were not; force-push with a remote
+name and `git add -A`/`.` were not denied). Everything that needs argument
+parsing (`git -C`, `bash -c`, `commit -n`, `+refspec`, stash) waits for a
+PreToolUse hook. Structural questions went to the roadmap as open questions.
+**Why:** Claude Code's docs call Bash patterns that constrain arguments
+"fragile" and point to hooks and the sandbox. Read deny rules stop the Read
+tool and `cat`, not `grep -r` or scripts.
+**Learned:** Deny rules hold even in bypass-permissions mode, so they work in
+the sandbox. Verify config claims against the docs: `Read(!.env.example)`
+looked wrong and is valid. A review should also check the plan's order, not
+only the files: the pilot was last although real use is what teaches most.
+
+## 2026-11-21 · Topic 2 · Harness-agnostic: shared layer, thin adapters
+**Decision:** The blueprint must work in most harnesses, first Claude Code and
+pi. Shared: AGENTS.md (instructions), `.agents/` (guard, later skills), mise
+tasks, git hooks and CI. Per harness only an adapter: `.claude/settings.json`
+now, `.pi/extensions/` when I use pi. Reverses "Claude Code as the only harness".
+**Why:** The setup should outlive one vendor. Only AGENTS.md is read by every
+harness; pi reads `.agents/skills/` and has no permissions, deny rules or
+sandbox, only extensions and containers.
+**Learned:** Never add a CLAUDE.md: pi reads it too and Claude Code then skips
+AGENTS.md. Skills must not depend on subagents or plan mode (pi has neither).
+
+## 2026-11-21 · Topic 2 · Working agreements move into AGENTS.md
+**Decision:** They are the last section of AGENTS.md, below the project
+sections, changed only in the blueprint. `.claude/rules/` is gone. Reverses
+"never copy personal rules into AGENTS.md".
+**Why:** pi has no rules directory and no import syntax; a pointer line
+("read file X first") is not reliable. One marked section can be replaced as
+a block when the blueprint changes.
+**Alternatives:** A neutral file linked into each harness (`.claude/rules/`,
+`.pi/APPEND_SYSTEM.md`): keeps files apart, but needs wiring per harness and
+doesn't reach harnesses that read only AGENTS.md.
+
+## 2026-11-21 · Topic 2 · One guard script instead of deny patterns
+**Decision:** `.agents/guard.sh` checks shell commands against the Git rules
+(discarding changes, force-push, bypassing hooks, staging everything). Claude
+Code calls it from a PreToolUse hook; the Bash deny patterns are removed.
+Tests in `.agents/guard.test.sh`, run by `mise run check`. No git hooks yet:
+there is no rule for them to enforce until projects define checks.
+**Why:** The rules exist once and every harness can call them. Plain sh and
+grep, so it needs no jq, Python or Node in a sandbox.
+**Learned:** It matches text, so it is still a net: a commit message quoting
+a blocked command is blocked too. My own test command was denied by the old
+deny patterns because it contained the test cases; tests live in a file now.
+It cannot enforce "never commit unless I ask": no script knows what I asked.
+
+## 2026-11-21 · Topic 6 · Minimal init, built early
+**Decision:** `mise run init` (`.blueprint/init.sh`) puts the template above
+the working agreements in AGENTS.md, writes a README stub, removes
+`.blueprint/` and its own task, and starts a fresh history whose first commit
+names the blueprint commit it came from. It refuses to run with uncommitted
+or unpushed work. Filling the placeholders stays manual until the
+project-setup skill exists.
+**Why:** The pilot needs it, and real use teaches more than more design.
+Init applying the template settles "template vs init": the skill later
+edits AGENTS.md in place and needs nothing from `.blueprint/`.
+**Learned:** Recording the source commit costs one line and keeps every
+update mechanism possible. A blueprint is workshop and product in one repo,
+so the init script must protect the workshop: it deletes only what the
+remote still has.
+
+## 2026-11-21 · Topic 2 · Cloud sessions may commit and push their branch
+**Decision:** New Git exception: in a cloud session, agents commit finished
+work to the session's branch and push it without asking.
+**Why:** The cloud harness asks for exactly that (its stop hook fired five
+times in one session) and the container is temporary, so unpushed work is
+lost. The branch is the review point; main stays protected by me.
+**Learned:** Every environment an agent runs in (host, sandbox, cloud) needs
+its own line in the Git rules, or the harness and my rules contradict.
+
+## 2026-11-21 · Topic 6 · Feedback flows back as notes, not as edits
+**Decision:** Agents note misleading or missing rules and reusable skills in
+the project's `docs/blueprint-feedback.md`. I decide what moves to the
+blueprint. No automatic issues or PRs against the blueprint.
+**Why:** A project agent can't reach the blueprint, sees one case only, and
+"always update" contradicts "add a rule on the second occurrence". A token
+that lets every project sandbox write to the repo all future projects start
+from is too much reach.

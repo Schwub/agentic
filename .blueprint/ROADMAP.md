@@ -9,9 +9,11 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 - [x] 0. Kickoff: repo purpose, name, structure, README, LEARNINGS.md
 - [x] 1. Context & instructions: AGENTS.md template, global vs project,
         what belongs in it, how it grows
-- [ ] 2. Harness & safety: Claude Code as the only harness (pi dropped:
-        subscription login isn't allowed in third-party tools); permissions,
-        deny rules and hooks enforcing .claude/rules/working-agreements.md, sandboxing,
+- [ ] 2. Harness & safety: harness-agnostic, Claude Code first, pi next (pi
+        needs an API key or another provider: subscription login isn't allowed
+        in third-party tools); shared layer in AGENTS.md and `.agents/`, a thin
+        adapter per harness; `.agents/guard.sh` and hooks enforcing the working
+        agreements in AGENTS.md (pi adapter: `.pi/extensions/`, when pi is used), sandboxing,
         secrets, models & cost, integrations (MCP vs CLI); Docker Sandboxes
         (sbx, clone mode) as the default for real tasks, a kit carrying the
         personal layer into the sandbox; `mise run agent` as the launcher
@@ -31,25 +33,54 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
-- [ ] 6. Blueprint lifecycle: `mise run init` (fresh history, project name,
-        remove .blueprint/), how improvements flow back (blueprint as git
-        remote vs copier), publishing to GitHub; GitHub ruleset on main
+- [ ] 6. Blueprint lifecycle: `mise run init` (minimal version done: fresh
+        history, project name, template AGENTS.md, remove .blueprint/), how improvements flow back (blueprint as git
+        remote vs copier); feedback from projects: a harvest task or skill in
+        the blueprint that reads the projects' `docs/blueprint-feedback.md`,
+        merges duplicates, checks them against LEARNINGS.md and proposes
+        changes; optional `mise run feedback` in a project, run by me on the
+        host, that opens one blueprint issue from the notes file (no token in
+        a sandbox); publishing to GitHub; GitHub ruleset on main
         (PR only, CI required, no force-push/deletion) applied via `gh`;
         fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
         machine (packages, ~/.claude link), dry-run first, tested in a
         disposable sbx sandbox
 - [ ] 7. Pilot project: clone the blueprint, create a Flutter app, feed lessons back;
-        note every line of .claude/rules/working-agreements.md an agent misreads or ignores;
+        note every line of the working agreements in AGENTS.md an agent misreads or ignores;
         Flutter app: verify Flutter on Linux arm64 in sbx (analyze, unit and
         widget tests, codegen); iOS/Android builds and device tests on the host;
         hands-on sbx checks: login persistence, .env visibility, kit loading
+
+## Open questions (review 2026-11-21)
+
+- Pilot earlier? Minimal `mise run init` exists; start the pilot before
+  designing Topics 3–6 without a real project.
+- Verify hands-on that sbx only sees project-level config and that
+  `sbx run --clone claude .` works; the restructure depends on it. If a kit
+  can carry personal config, do the working agreements belong in the project?
+- The project-setup skill (Topic 3) fills the placeholders `init` leaves in
+  AGENTS.md; should `docs/agents-md-guide.md` move into that skill?
+- Push policy: working agreements say never push from a sandbox; Topic 6
+  plans a token with contents + PR rights.
+- Environments: how does an agent know it is in a clone-mode sandbox? What
+  applies in cloud sessions, whose harness says commit and push?
+- How do working-agreement changes reach existing projects (copies go stale)?
+- Repo is named `agentic`, README says `agentic-blueprint`.
+- Updates: a clone is a snapshot. Decide before the second project how
+  changes reach existing projects (copier update vs blueprint as git remote);
+  moved up from Topic 6.
+- Two products? Topics 4–5 and `mise bootstrap` configure my machine, not a
+  project. Mark per topic what lands in the blueprint and what in a host setup.
+- sbx is one vendor's sandbox and pi support is unknown; compare with a plain
+  container before building more on it.
+- Does Claude Code read `.agents/skills/` natively, or does it need a symlink?
 
 ## Ongoing
 
 - Record every decision and its reason in LEARNINGS.md
 - Stay current: revisit topics when tools or practices change
 - At each model upgrade: rerun the instruction evals with and without
-  individual lines of .claude/rules/working-agreements.md; drop lines that no longer help
+  individual lines of the working agreements in AGENTS.md; drop lines that no longer help
 
 ## Ideas for later
 

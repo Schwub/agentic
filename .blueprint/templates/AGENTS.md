@@ -19,7 +19,7 @@
 - <Environment, e.g. required env vars, services, generated files and how to regenerate them>
 
 ## Boundaries
-- Ask first: <e.g. migrations, new dependencies, public API changes>
+- Ask first: <only what the working agreements don't cover, e.g. migrations, changing CI>
 - Never: <e.g. edit vendor/, commit secrets> (enforced by <pre-commit / CI>)
 
 ## Git and PRs
