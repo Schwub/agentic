@@ -117,6 +117,7 @@ awkward, fix that line instead of rewriting the whole style.
 **Why:** Claude subscriptions may only be used in Claude Code and Anthropic's
 own apps (terms, enforced since April 2026). pi would need pay-per-use API
 keys, and plugins that reuse the subscription risk the whole account.
+**Superseded:** by "Harness-agnostic" (2026-11-21); the billing point stands.
 **Learned:** Harness choice is also a billing and terms question, not only a
 features question. Keeping files in open formats (AGENTS.md, skills, git
 hooks) keeps the door open to other harnesses later.
@@ -147,3 +148,38 @@ tool and `cat`, not `grep -r` or scripts.
 the sandbox. Verify config claims against the docs: `Read(!.env.example)`
 looked wrong and is valid. A review should also check the plan's order, not
 only the files: the pilot was last although real use is what teaches most.
+
+## 2026-11-21 · Topic 2 · Harness-agnostic: shared layer, thin adapters
+**Decision:** The blueprint must work in most harnesses, first Claude Code and
+pi. Shared: AGENTS.md (instructions), `.agents/` (guard, later skills), mise
+tasks, git hooks and CI. Per harness only an adapter: `.claude/settings.json`
+now, `.pi/extensions/` when I use pi. Reverses "Claude Code as the only harness".
+**Why:** The setup should outlive one vendor. Only AGENTS.md is read by every
+harness; pi reads `.agents/skills/` and has no permissions, deny rules or
+sandbox, only extensions and containers.
+**Learned:** Never add a CLAUDE.md: pi reads it too and Claude Code then skips
+AGENTS.md. Skills must not depend on subagents or plan mode (pi has neither).
+
+## 2026-11-21 · Topic 2 · Working agreements move into AGENTS.md
+**Decision:** They are the last section of AGENTS.md, below the project
+sections, changed only in the blueprint. `.claude/rules/` is gone. Reverses
+"never copy personal rules into AGENTS.md".
+**Why:** pi has no rules directory and no import syntax; a pointer line
+("read file X first") is not reliable. One marked section can be replaced as
+a block when the blueprint changes.
+**Alternatives:** A neutral file linked into each harness (`.claude/rules/`,
+`.pi/APPEND_SYSTEM.md`): keeps files apart, but needs wiring per harness and
+doesn't reach harnesses that read only AGENTS.md.
+
+## 2026-11-21 · Topic 2 · One guard script instead of deny patterns
+**Decision:** `.agents/guard.sh` checks shell commands against the Git rules
+(discarding changes, force-push, bypassing hooks, staging everything). Claude
+Code calls it from a PreToolUse hook; the Bash deny patterns are removed.
+Tests in `.agents/guard.test.sh`, run by `mise run check`. No git hooks yet:
+there is no rule for them to enforce until projects define checks.
+**Why:** The rules exist once and every harness can call them. Plain sh and
+grep, so it needs no jq, Python or Node in a sandbox.
+**Learned:** It matches text, so it is still a net: a commit message quoting
+a blocked command is blocked too. My own test command was denied by the old
+deny patterns because it contained the test cases; tests live in a file now.
+It cannot enforce "never commit unless I ask": no script knows what I asked.

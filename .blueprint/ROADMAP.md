@@ -9,9 +9,11 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 - [x] 0. Kickoff: repo purpose, name, structure, README, LEARNINGS.md
 - [x] 1. Context & instructions: AGENTS.md template, global vs project,
         what belongs in it, how it grows
-- [ ] 2. Harness & safety: Claude Code as the only harness (pi dropped:
-        subscription login isn't allowed in third-party tools); permissions,
-        deny rules and hooks enforcing .claude/rules/working-agreements.md, sandboxing,
+- [ ] 2. Harness & safety: harness-agnostic, Claude Code first, pi next (pi
+        needs an API key or another provider: subscription login isn't allowed
+        in third-party tools); shared layer in AGENTS.md and `.agents/`, a thin
+        adapter per harness; `.agents/guard.sh` and hooks enforcing the working
+        agreements in AGENTS.md (pi adapter: `.pi/extensions/`, when pi is used), sandboxing,
         secrets, models & cost, integrations (MCP vs CLI); Docker Sandboxes
         (sbx, clone mode) as the default for real tasks, a kit carrying the
         personal layer into the sandbox; `mise run agent` as the launcher
@@ -39,7 +41,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         machine (packages, ~/.claude link), dry-run first, tested in a
         disposable sbx sandbox
 - [ ] 7. Pilot project: clone the blueprint, create a Flutter app, feed lessons back;
-        note every line of .claude/rules/working-agreements.md an agent misreads or ignores;
+        note every line of the working agreements in AGENTS.md an agent misreads or ignores;
         Flutter app: verify Flutter on Linux arm64 in sbx (analyze, unit and
         widget tests, codegen); iOS/Android builds and device tests on the host;
         hands-on sbx checks: login persistence, .env visibility, kit loading
@@ -59,13 +61,21 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
   applies in cloud sessions, whose harness says commit and push?
 - How do working-agreement changes reach existing projects (copies go stale)?
 - Repo is named `agentic`, README says `agentic-blueprint`.
+- Updates: a clone is a snapshot. Decide before the second project how
+  changes reach existing projects (copier update vs blueprint as git remote);
+  moved up from Topic 6.
+- Two products? Topics 4–5 and `mise bootstrap` configure my machine, not a
+  project. Mark per topic what lands in the blueprint and what in a host setup.
+- sbx is one vendor's sandbox and pi support is unknown; compare with a plain
+  container before building more on it.
+- Does Claude Code read `.agents/skills/` natively, or does it need a symlink?
 
 ## Ongoing
 
 - Record every decision and its reason in LEARNINGS.md
 - Stay current: revisit topics when tools or practices change
 - At each model upgrade: rerun the instruction evals with and without
-  individual lines of .claude/rules/working-agreements.md; drop lines that no longer help
+  individual lines of the working agreements in AGENTS.md; drop lines that no longer help
 
 ## Ideas for later
 

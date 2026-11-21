@@ -11,7 +11,7 @@ decision and why it was made.
 
 ## Requirements
 
-- [Claude Code](https://code.claude.com)
+- [Claude Code](https://code.claude.com) (pi support is planned; shared parts live in `AGENTS.md` and `.agents/`)
 - [mise](https://mise.jdx.dev) for tasks and tool versions
 - [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`) for sandboxed agents
 
@@ -29,8 +29,9 @@ coming in Topic 6.
 
 | Path | What |
 |---|---|
-| `AGENTS.md` | Project instructions for agents |
-| `.claude/rules/working-agreements.md` | My working agreements, loaded in every session |
+| `AGENTS.md` | Project instructions for agents, then my working agreements |
+| `.agents/guard.sh` | Blocks commands that break the Git rules; called by harness hooks |
+| `.claude/settings.json` | Claude Code adapter: guard hook, `.env` read rules |
 | `mise.toml` | Tasks and tool versions |
 | `docs/agents-md-guide.md` | How to write and maintain AGENTS.md |
 | `.blueprint/` | Roadmap, decision log, research, templates; removed per project |

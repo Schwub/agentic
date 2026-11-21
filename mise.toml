@@ -1,3 +1,7 @@
 [tasks.agent]
 description = "Run Claude Code in a Docker sandbox on a private clone of this repo"
 run = "sbx run --clone claude ."
+
+[tasks.check]
+description = "Run all checks"
+run = ".agents/guard.test.sh"
