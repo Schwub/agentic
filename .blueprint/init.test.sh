@@ -31,6 +31,7 @@ rm dirty
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "expected one init commit"
 [ -z "$(git status --porcelain)" ] || fail "init left uncommitted changes"
 [ ! -e .blueprint ] || fail ".blueprint/ still exists"
+[ ! -e .agents/skills/harvest ] && [ ! -L .claude/skills/harvest ] || fail "harvest skill still exists"
 head -1 AGENTS.md | grep -qx '# AGENTS.md' || fail "AGENTS.md does not start with the template"
 grep -q '<command>' AGENTS.md || fail "AGENTS.md has no template placeholders"
 grep -qx '# Working agreements' AGENTS.md || fail "working agreements missing"

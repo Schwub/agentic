@@ -270,3 +270,15 @@ gives the sandbox and CI the same versions.
 **Learned:** Both skills end by asking for a note in
 `docs/blueprint-feedback.md`, so feedback doesn't depend on the agent
 remembering one line in the working agreements.
+
+## 2026-11-21 · Topic 6 · Harvest pulls feedback into the blueprint
+**Decision:** A blueprint-only `harvest` skill finds my repos with
+`docs/blueprint-feedback.md`, reads new entries and new skills, decides
+adopt / watch / reject per finding, and opens one pull request on agentic.
+It records what it read in `.blueprint/harvested.md` and never writes to
+project repos. The feedback rule moved from "Engineering excellence" to
+"Verification", so agents treat it as a finishing step.
+**Why:** Reporting was built, collecting wasn't: notes would sit in each
+project. Pulling centrally needs no token for agentic in any sandbox.
+**Learned:** "Watch" encodes the second-occurrence rule across projects: one
+project's complaint waits until a second project hits the same thing.

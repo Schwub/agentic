@@ -1,7 +1,7 @@
 #!/bin/sh
 # Turns a repo just created from the blueprint template into a project:
 # project AGENTS.md from the template, README stub, feedback file,
-# no .blueprint/, no blueprint-only tasks. Commits the result.
+# no .blueprint/, no blueprint-only tasks or skills. Commits the result.
 # Usage: mise run init [project-name]   (default: the directory name)
 set -eu
 cd "$(dirname "$0")/.."
@@ -34,7 +34,7 @@ EOF
 sed '/^# Blueprint only/,$d' mise.toml > mise.toml.new
 mv mise.toml.new mise.toml
 
-git rm -rq .blueprint
+git rm -rq .blueprint .agents/skills/harvest .claude/skills/harvest
 git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md
 git commit -q -m "Init $name from the blueprint"
 echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill, then project-setup."
