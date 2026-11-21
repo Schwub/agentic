@@ -224,3 +224,18 @@ project; projects extend `check`, not the workflow.
 **Why:** CI is the one gate every harness and every human passes. Keeping
 the logic in the mise task means local and CI checks can't drift.
 **Alternatives:** Per-stack workflows (belong to the project, not the blueprint).
+
+## 2026-11-21 · Topic 6 · Projects start from a GitHub template
+**Decision:** agentic is a GitHub template repository. `gh repo create
+--template` creates the project with a fresh one-commit history; `init` then
+only edits files and commits. It refuses to run unless the repo has exactly
+one commit, which also keeps it out of the blueprint. Replaces the clone,
+delete `.git`, re-init version.
+**Why:** Starting without cloning the blueprint was the goal, and templates
+are GitHub's built-in way. The script got shorter and no longer deletes
+history.
+**Lost:** The project no longer records which blueprint commit it came from
+(a template copies content, not history). Add it back when updates need it.
+**Learned:** `mise` task `depends` accepts globs: `check` runs every
+`check:*` task, so projects add checks without editing `check`, and init
+strips the blueprint-only `check:init` with the rest of the blueprint section.

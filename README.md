@@ -17,14 +17,17 @@ decision and why it was made.
 
 ## Using it
 
+Once: mark this repository as a template (GitHub → Settings → General).
+Then, for each new project:
+
 ```sh
-git clone <this repo> my-app && cd my-app
-mise run init     # project AGENTS.md and README, no .blueprint/, fresh history
+gh repo create my-app --private --template Schwub/agentic --clone
+cd my-app && mise trust && mise run init   # project AGENTS.md, README, no .blueprint/
+git push
 mise run agent    # Claude Code in a sandbox, on a private clone
 ```
 
-After `init`, fill in the placeholders in `AGENTS.md`
-(see [docs/agents-md-guide.md](docs/agents-md-guide.md)).
+In the agent, run the kickoff skill, then the project-setup skill.
 
 ## Layout
 

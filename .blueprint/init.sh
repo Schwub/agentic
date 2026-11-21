@@ -1,15 +1,16 @@
 #!/bin/sh
-# Turns a fresh clone of the blueprint into a new project: project AGENTS.md
-# from the template, README stub, no .blueprint/, fresh git history.
+# Turns a repo just created from the blueprint template into a project:
+# project AGENTS.md from the template, README stub, feedback file,
+# no .blueprint/, no blueprint-only tasks. Commits the result.
 # Usage: mise run init [project-name]   (default: the directory name)
 set -eu
 cd "$(dirname "$0")/.."
 name=${1:-$(basename "$PWD")}
 
-# Everything deleted below must still exist on the remote.
+# A repo created from the template has exactly one commit; the blueprint
+# itself has many, so this also stops init from running there.
+[ "$(git rev-list --count HEAD)" = 1 ] || { echo "init: run this in a repo just created from the template (gh repo create --template)" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "init: uncommitted changes, aborting" >&2; exit 1; }
-[ -n "$(git branch -r --contains HEAD)" ] || { echo "init: HEAD is not pushed, aborting" >&2; exit 1; }
-source=$(basename "$(git remote get-url origin)" .git)@$(git rev-parse --short HEAD)
 
 {
   cat .blueprint/templates/AGENTS.md
@@ -18,14 +19,20 @@ source=$(basename "$(git remote get-url origin)" .git)@$(git rev-parse --short H
 } > AGENTS.md.new
 mv AGENTS.md.new AGENTS.md
 
-printf '# %s\n\nAgent setup: see [AGENTS.md](AGENTS.md).\n' "$name" > README.md
+printf '# %s\n\nWhat and why: [docs/project.md](docs/project.md). Agent setup: [AGENTS.md](AGENTS.md).\n' "$name" > README.md
 
-# The init task is the last one in mise.toml.
-sed '/^\[tasks\.init\]$/,$d' mise.toml > mise.toml.new
+cat > docs/blueprint-feedback.md <<'EOF'
+# Blueprint feedback
+
+Notes for the blueprint this project started from, collected later.
+One entry per finding: date, what happened, which rule or skill, suggestion.
+Only what would help other projects; project-specific fixes go in AGENTS.md.
+EOF
+
+sed '/^# Blueprint only/,$d' mise.toml > mise.toml.new
 mv mise.toml.new mise.toml
 
-rm -rf .blueprint .git
-git init -q -b main
-git add .
-git commit -q -m "Start $name from $source"
-echo "Created project '$name'. Next: fill in the placeholders in AGENTS.md (see docs/agents-md-guide.md)."
+git rm -rq .blueprint
+git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md
+git commit -q -m "Init $name from the blueprint"
+echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill."
