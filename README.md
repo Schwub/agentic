@@ -68,13 +68,13 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 
 | Skill | When | What it does |
 |---|---|---|
-| `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
-| `project-management` | During project-setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
-| `find-skills` | During project-setup, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
-| `ux-design` | Called by deliver for features with new screens, or on its own | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; verified against a coverage, usability and accessibility checklist and rendered before I review it. |
 | `setup` | Once, after init | Runs kickoff, project-setup, find-skills and project-management in order, pausing after each. |
 | `deliver` | For every next piece of work | Proposes the next step from the tasks or docs, agrees goal, criteria and depth with me, then runs only the steps the work needs: research, design (calling ux-design), implementation with tests, checks, an independent review in a fresh context, and deployment if the project has one and I say so. |
-| `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. |
+| `kickoff` | Called by setup, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
+| `project-setup` | Called by setup, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. |
+| `find-skills` | Called by setup and by deliver for new libraries, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
+| `project-management` | Called by setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
+| `ux-design` | Called by deliver for features with new screens, or on its own | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; verified against a coverage, usability and accessibility checklist and rendered before I review it. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
 Skills follow the [Agent Skills](https://agentskills.io) standard and live in
@@ -122,7 +122,7 @@ flowchart LR
 ### Feedback to the blueprint
 Agents note in `docs/blueprint-feedback.md` when a working agreement or skill
 misled them or was missing, or when they built a skill other projects could
-use. It is a finishing step in the working agreements, and both skills end
+use. It is a finishing step in the working agreements, and every skill ends
 with it. The project agent never touches this repository; the `harvest`
 skill pulls the notes in:
 
@@ -186,8 +186,8 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `.github/workflows/check.yml` | CI |
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 
-`mise run check` also tests `init` on throwaway repos, including that it
-refuses to run in the blueprint itself.
+`mise run check` also tests `init` and the update on throwaway repos,
+including that neither runs in the blueprint itself.
 
 ## Requirements
 
@@ -200,4 +200,4 @@ refuses to run in the blueprint itself.
 
 - Creating a project with `gh repo create --template` and running `mise run init` through mise.
 - `mise run agent`: whether the sandbox loads `AGENTS.md`, the skills and the guard hook.
-- The kickoff, project-setup and harvest skills in a real project.
+- The skills in a real project, and the update against a real existing project.

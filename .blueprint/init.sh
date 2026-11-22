@@ -37,4 +37,4 @@ mv mise.toml.new mise.toml
 git rm -rq .blueprint .agents/skills/harvest .claude/skills/harvest
 git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md
 git commit -q -m "Init $name from the blueprint"
-echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill, then project-setup."
+echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the setup skill."

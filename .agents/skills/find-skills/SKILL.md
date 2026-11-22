@@ -22,10 +22,10 @@ conflicting advice.
 ## 3. Search
 - One search per decision that matters: the framework and language, the
   platforms, testing, release and store submission, the interface:
-  `npx skills@1.9.0 find "<query>"`. Turn off the CLI's telemetry as its
-  README describes.
+  `DISABLE_TELEMETRY=1 npx skills@1.9.0 find "<query>"`. Always set
+  `DISABLE_TELEMETRY=1`: the CLI reports usage otherwise.
 - Look for skills published by the framework's own maintainers and by
-  Anthropic (`npx skills@1.9.0 add anthropics/skills --list`).
+  Anthropic (`DISABLE_TELEMETRY=1 npx skills@1.9.0 add anthropics/skills --list`).
 
 ## 4. Vet
 Keep a candidate only if all of these hold:
@@ -43,7 +43,7 @@ Keep a candidate only if all of these hold:
 - Propose two to four skills in a table: name, source, licence, what it
   does, which project decision it serves. Recommend; the user decides.
 - Install each approved skill:
-  `npx skills@1.9.0 add <owner/repo> --skill <name> --agent claude-code pi -y`.
+  `DISABLE_TELEMETRY=1 npx skills@1.9.0 add <owner/repo> --skill <name> --agent claude-code pi -y`.
 - Read the installed `SKILL.md` once more, then commit the folder in
   `.agents/skills/`, its link in `.claude/skills/` and `skills-lock.json`.
 
