@@ -37,8 +37,9 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         review tools, apps (e.g. hello-halo), unattended/scheduled agents
 - [ ] 6. Blueprint lifecycle: `mise run init` (done: repo from the GitHub
         template, then init swaps in template AGENTS.md, README, feedback file,
-        removes .blueprint/; tested in CI), how improvements flow back (blueprint as git
-        remote vs copier); feedback from projects: harvest skill (done; run it
+        removes .blueprint/; tested in CI), how improvements flow back (done:
+        `mise run agentic:update` copies managed files; copier if hand-merging
+        gets painful); feedback from projects: harvest skill (done; run it
         on a weekly schedule once projects produce notes); optional `mise run feedback` in a project, run by me on the
         host, that opens one blueprint issue from the notes file (no token in
         a sandbox); publishing to GitHub; GitHub ruleset on main
@@ -63,11 +64,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
   plans a token with contents + PR rights.
 - Environments: how does an agent know it is in a clone-mode sandbox? What
   applies in cloud sessions, whose harness says commit and push?
-- How do working-agreement changes reach existing projects (copies go stale)?
 - Repo is named `agentic`, README says `agentic-blueprint`.
-- Updates: a clone is a snapshot. Decide before the second project how
-  changes reach existing projects (copier update vs blueprint as git remote);
-  moved up from Topic 6.
 - Two products? Topics 4–5 and `mise bootstrap` configure my machine, not a
   project. Mark per topic what lands in the blueprint and what in a host setup.
 - sbx is one vendor's sandbox and pi support is unknown; compare with a plain

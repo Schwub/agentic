@@ -351,3 +351,21 @@ family; ours is short and writes where our structure expects. Personas
 a specialist useful is a procedure and tools, which is what a skill is.
 **Alternatives:** ghaida/intent (kept as a reference to borrow from),
 ThomasPraun/ux-flow-designer (right scope, unmaintained since February).
+
+## 2026-11-22 · Topic 6 · Projects update with `mise run agentic:update`
+**Decision:** Files listed in `.agents/managed.txt` (guard, the blueprint's
+skills, CI workflow, the update itself) and the "Working agreements" section
+of AGENTS.md belong to the blueprint. `.agents/update.sh` copies them from
+agentic's main, removes managed paths the blueprint dropped, records the
+commit in `.agents/blueprint-version`, stages and never commits. It only
+reports differences in project-owned files. A working agreement tells agents
+not to edit managed files. Named `agentic:update`, not `update`, so it isn't
+mistaken for a dependency update in the project's own stack.
+**Why:** My first project already needed the new skills. Splitting files
+into "blueprint-owned" and "project-owned" makes the update a copy, not a merge.
+**Alternatives:** copier (real three-way merges, but agentic would become a
+Jinja template and every project needs Python; the upgrade path if
+hand-merging hurts), agentic as a git remote (template repos have unrelated
+histories), the skills CLI (skills only).
+**Learned:** Write test helpers for the Mac too: GNU-only `sed` would have
+passed in CI and failed on my machine.

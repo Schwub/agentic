@@ -130,6 +130,23 @@ skill pulls the notes in:
 - **Watch** what happened once, until a second project hits it.
 - **Reject** what is project-specific, with the reason.
 
+### Updates from the blueprint
+Projects pull improvements with `mise run agentic:update`. It overwrites the
+*managed* files, those listed in `.agents/managed.txt` (guard, the
+blueprint's skills, CI workflow) plus the "Working agreements" section of
+`AGENTS.md`, and removes managed skills the blueprint dropped. It records
+the blueprint commit in `.agents/blueprint-version`, stages everything for
+review and never commits. Project-owned files (`mise.toml`,
+`.claude/settings.json`, `.gitignore`, the project sections of `AGENTS.md`)
+are never touched; it only shows where they differ from the blueprint.
+Third-party skills update separately with `npx skills update`.
+
+A project created before the update existed starts it once:
+
+```sh
+git fetch https://github.com/Schwub/agentic main && git show FETCH_HEAD:.agents/update.sh | sh
+```
+
 ## Harness-agnostic by design
 
 ```mermaid
@@ -164,7 +181,8 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `AGENTS.md` | Instructions for agents working here, then the working agreements |
 | `.agents/` | Guard and its tests, skills (with the AGENTS.md template and guide in `project-setup/`) |
 | `.claude/` | Claude Code adapter: settings with the guard hook, skill symlinks |
-| `mise.toml` | `agent`, `check` and `check:*`; below "Blueprint only": `init` and its test |
+| `mise.toml` | `agent`, `check`, `check:*`, `agentic:update`; below "Blueprint only": `init` and the tests of `init` and the update |
+| `.agents/managed.txt`, `.agents/update.sh` | What projects share with the blueprint, and the update that copies it |
 | `.github/workflows/check.yml` | CI |
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 
