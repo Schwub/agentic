@@ -67,13 +67,23 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 
 | Skill | When | What it does |
 |---|---|---|
-| `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
-| `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. |
+| `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products) and the first tasks. No code. |
+| `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. Proposes recommended skills that fit, e.g. `frontend-design` when there is a user interface. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
 Skills follow the [Agent Skills](https://agentskills.io) standard and live in
 `.agents/skills/`. pi reads that folder directly; Claude Code reaches them
 through per-skill symlinks in `.claude/skills/`.
+
+### Tasks
+Tasks are Markdown files in `backlog/`, managed with
+[Backlog.md](https://github.com/MrLesk/Backlog.md): one file per task with
+status, acceptance criteria and dependencies. Agents use the CLI
+(`backlog task list --plain`), I can use the board (`backlog browser`).
+Because tasks are files in the repo, agents in the sandbox can work with
+them without any GitHub access. It never commits on its own
+(`auto_commit: false`) and makes no network calls (`remote_operations: false`).
+Its version is pinned in `mise.toml`, with Node to run it.
 
 ### Guard rails
 
@@ -148,7 +158,8 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `AGENTS.md` | Instructions for agents working here, then the working agreements |
 | `.agents/` | Guard and its tests, skills (with the AGENTS.md template and guide in `project-setup/`) |
 | `.claude/` | Claude Code adapter: settings with the guard hook, skill symlinks |
-| `mise.toml` | `agent`, `check` and `check:*`; below "Blueprint only": `init` and its test |
+| `mise.toml` | Tools (Node, Backlog.md), `agent`, `check` and `check:*`; below "Blueprint only": `init` and its test |
+| `backlog/config.yml` | Backlog.md settings; `init` sets the project name |
 | `.github/workflows/check.yml` | CI |
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 

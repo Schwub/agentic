@@ -6,6 +6,9 @@
 - Run all tests: `<command>` (<takes ~N min; use the single-test form while iterating>)
 - Lint / typecheck: `<command>`
 - Full check before finishing: `<command>`
+- Tasks are files in `backlog/` (Backlog.md): find work with `backlog task list --plain`,
+  read one with `backlog task view <id> --plain`. When done, tick its criteria and close it:
+  `backlog task edit <id> --check-ac <n> -s Done`. Add follow-ups with `backlog task create`.
 
 ## Done means
 - `<full check command>` passes and new behaviour has a test.

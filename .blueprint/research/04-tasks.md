@@ -43,7 +43,13 @@ Sources: [Backlog.md README](https://github.com/MrLesk/Backlog.md/blob/main/READ
 - **Plain Markdown** has no install and no structure: fine for a handful of
   tasks, weak once there are dependencies or more than one person.
 
+## Verified (1.55.3 and 1.57.2, in a scratch repo)
+- `auto_commit: false` is the default: creating and editing tasks commits nothing.
+- Without a remote it warns about `remote_operations`; set to false.
+- A task is one Markdown file with YAML frontmatter (id, title, status,
+  dependencies) and a checkbox list of acceptance criteria.
+- `backlog init --integration-mode none` writes only `backlog/config.yml`.
+
 ## Not verified
-- Running `backlog init` and task commands end to end (blocked in this session).
-- Whether Backlog.md commits on its own, and whether that can be turned off.
-- Installing Backlog.md through mise (`npm:backlog.md`) in the sandbox and CI.
+- Installing it through mise (`npm:backlog.md` with Node) in the sandbox;
+  CI covers the GitHub runner.
