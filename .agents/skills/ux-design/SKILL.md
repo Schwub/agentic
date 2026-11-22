@@ -1,6 +1,6 @@
 ---
 name: ux-design
-description: Plan the user experience of an app with a user interface before building it - user flows with error and empty states, a screen list with navigation, and low-fidelity wireframes the user reviews. Writes to docs/design/. Use after project setup, before building a feature with new screens, or when a flow changes.
+description: Plan screens before building them - user flows with error and empty states, a screen list with navigation, and grayscale wireframes in docs/design/ for the user to review. Use when deliver calls it or the user asks.
 ---
 
 # UX design

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a new project from start to ready - run the kickoff, project-setup, find-skills and project-management skills in order, with the user deciding at each step. Use once, right after init. For each piece of work afterwards, use the deliver skill.
+description: Set up a new project once, right after init - runs the kickoff, project-setup, find-skills and project-management skills in order, pausing for the user after each.
 ---
 
 # Setup
@@ -10,8 +10,8 @@ instructions work, with the skills and the task tracking it needs. Each step
 is its own skill; this one runs them in order and keeps track.
 
 ## Steps
-1. **Kickoff** - run the kickoff skill: interview, `docs/project.md`
-   (and `docs/architecture.md` for products).
+1. **Kickoff** - run the kickoff skill: interview, `docs/project.md` and
+   `docs/architecture.md`.
 2. **Project** - run the project-setup skill: the app from the stack's
    generator, `check:*` tasks, the project sections of AGENTS.md.
 3. **Skills** - run the find-skills skill for the stack decided in kickoff.

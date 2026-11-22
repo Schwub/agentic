@@ -397,3 +397,40 @@ accessibility checks.
 that. Separate building blocks keep re-running one part (e.g. the kickoff
 after a scope change) easy. An agent that judges HTML or UI it hasn't
 rendered misses what a screenshot shows at a glance.
+
+## 2026-11-22 · Topic 3 · Technical excellence: software-design and tech-debt
+**Decision:** Two skills complete the "codebase health in four layers" plan
+from Topic 1. `software-design` (called by deliver) compares two or three
+approaches on simplicity, fit with existing patterns and the intended
+architecture, testability, likely change cost and dependencies, and lets me
+choose. `tech-debt` reviews the whole codebase (tool output first, then
+drift, hotspots, test gaps, stale docs), records findings and the review
+date in `docs/tech-debt.md`, and does approved quick cleanups; larger
+refactorings become work for deliver. deliver suggests a review when its
+interval (default 4 weeks or 30 commits) has passed, and its review step
+now checks maintainability. kickoff always writes `docs/architecture.md`;
+project-setup wires in strict lints and unused-code checks.
+**Why:** Without a stated intent and a regular look at the whole codebase,
+per-feature work slowly erodes the structure. The periodic review and the
+cleanup are one skill because a review without cleanup only produces lists.
+**Learned:** A due review is suggested, not forced: deliver offers it among
+the next steps, so paying debt competes with features on equal terms.
+
+## 2026-11-22 · Topic 3 · Review against overload
+**Decision:** Workflow skills run only when I ask or when setup or deliver
+calls them; their descriptions say so instead of "use for any change" or
+"use when asked to build a feature". Descriptions got shorter (about 360
+words for all skills). software-design shows options with a design sketch,
+so I decide once instead of twice; kickoff lost its next-step pointer. A new
+`check:skills` validates frontmatter, Claude Code links and the managed list.
+Kept: both candidates.md files (read only when their skill runs; they hold
+tested facts like Backlog.md's commit setting and which Flutter skills need
+MCP), the working agreements (no redundant or harmful line found), the
+feedback line in each skill (cheap, and it makes feedback reliable).
+**Why:** Skill descriptions are read every session and decide when a skill
+starts on its own. A broad trigger turns a one-line fix into a process with
+several stops. Bodies cost nothing until used, so the review cut triggers,
+not content.
+**Learned:** An unquoted ": " in a description is invalid YAML and can make
+a harness skip the skill silently. My own edit did it to three skills; the
+new check would have caught it.

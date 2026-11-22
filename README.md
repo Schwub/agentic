@@ -70,10 +70,12 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 |---|---|---|
 | `setup` | Once, after init | Runs kickoff, project-setup, find-skills and project-management in order, pausing after each. |
 | `deliver` | For every next piece of work | Proposes the next step from the tasks or docs, agrees goal, criteria and depth with me, then runs only the steps the work needs: research, design (calling ux-design), implementation with tests, checks, an independent review in a fresh context, and deployment if the project has one and I say so. |
-| `kickoff` | Called by setup, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
+| `kickoff` | Called by setup, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` and `docs/architecture.md`. No code. |
 | `project-setup` | Called by setup, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. |
 | `find-skills` | Called by setup and by deliver for new libraries, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
 | `project-management` | Called by setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
+| `software-design` | Called by deliver, or on its own | Finds the best approach before coding: existing patterns and the intended architecture first, established solutions, two or three options compared on simplicity, fit, testability, change cost and dependencies; I decide; writes the design and test plan. |
+| `tech-debt` | Regularly; deliver suggests it when due | Reviews the codebase for debt and drift from `docs/architecture.md` (warnings, outdated and unused dependencies, dead code, hotspots, test gaps, stale docs), records it in `docs/tech-debt.md` with the date of the review, and carries out the cleanups I approve. |
 | `ux-design` | Called by deliver for features with new screens, or on its own | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; verified against a coverage, usability and accessibility checklist and rendered before I review it. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
@@ -112,6 +114,16 @@ flowchart LR
 - **Sandbox:** agents run in Docker Sandboxes on a private clone. The Git
   rules say what each environment may do: commit to a task branch in the
   sandbox, push the session branch in a cloud session, otherwise only when asked.
+
+### Technical excellence
+Three layers keep the code easy to change:
+- **Every change:** `software-design` picks the approach deliberately, and
+  the review in `deliver` checks maintainability, not just correctness.
+- **Over time:** `tech-debt` reviews the whole codebase against the intent in
+  `docs/architecture.md`. `deliver` suggests it when the interval in
+  `docs/tech-debt.md` has passed (default 4 weeks or 30 commits).
+- **Every push:** strict lints and checks for unused code and dependencies,
+  wired into `mise run check` by `project-setup`.
 
 ### Checks and CI
 - **`mise run check`** runs every `check:*` task. Projects add their own
@@ -187,7 +199,9 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 
 `mise run check` also tests `init` and the update on throwaway repos,
-including that neither runs in the blueprint itself.
+including that neither runs in the blueprint itself, and checks that every
+skill has valid frontmatter, a Claude Code link and an entry in
+`.agents/managed.txt`.
 
 ## Requirements
 

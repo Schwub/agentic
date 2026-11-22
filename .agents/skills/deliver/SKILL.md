@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Take the next piece of work from idea to done - propose the next step from the tasks or docs, agree the details with the user, then research, design, implement, test, review and, if the project has a deployment, deploy. Runs only the steps the work needs. Use when asked what's next or to build a feature or fix.
+description: Take the next piece of work from proposal to done - propose the next step, agree it with the user, then design, build, verify and review it, running only the steps the work needs. Use when the user asks what's next or invokes deliver.
 ---
 
 # Deliver
@@ -13,8 +13,12 @@ doesn't need a design review; a new subsystem does.
 - Read the open tasks (the tracker named in AGENTS.md) or, without one, the
   "First steps" and milestones in `docs/project.md`. Also read
   `docs/features/` for work already in progress.
+- Read `docs/tech-debt.md`. A review is due when its interval has passed
+  since the last review (default: 4 weeks or 30 commits; without the file,
+  counted from the first commit). Open debt items are candidates too.
 - If the user named the work, use that. Otherwise propose the next step,
-  or two or three options, with a reason for each.
+  or two or three options, with a reason for each. When a review is due,
+  include running the tech-debt skill as one option and say why.
 - **Stop:** the user picks.
 
 ## 2. Frame it
@@ -35,12 +39,14 @@ doesn't need a design review; a new subsystem does.
 
 ## 4. Design (Standard and Large)
 - New screens or flows: run the ux-design skill.
-- New parts or changed boundaries: add a decision to `docs/architecture.md`.
-- Software design: modules, data, interfaces, error handling and a test
-  plan. Large work gets a feature note in `docs/features/<name>.md` with the
+- Run the software-design skill: it compares approaches, lets the user
+  choose and writes the design, including decisions for
+  `docs/architecture.md`.
+- Large work gets a feature note in `docs/features/<name>.md` with the
   criteria, design and plan, so a fresh session can continue it; split it
   into tasks if the project tracks tasks.
-- **Stop:** no code until the user agrees with the design.
+- **Stop:** no code until the user agrees with the design. When
+  software-design already got that agreement, don't ask again.
 
 ## 5. Implement
 - Small steps, each leaving the code working. Write the test first where
@@ -67,7 +73,11 @@ doesn't need a design review; a new subsystem does.
   subagent where the harness has one, otherwise a new session given the
   feature note or criteria and the diff.
 - Check against the acceptance criteria, the design, AGENTS.md and the
-  working agreements. Fix what's found, then verify again.
+  working agreements, and for maintainability: duplication, code in the
+  wrong place, missing tests, anything that makes the next change harder.
+  Fix what's found, then verify again.
+- Debt that is accepted for now goes into `docs/tech-debt.md`, not into
+  silence.
 
 ## 8. Finish
 - Update the docs the work changed (`docs/design/`, `docs/architecture.md`,
