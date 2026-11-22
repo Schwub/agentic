@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up a new project's code and agent layer after kickoff - create the app with the stack's own tools, wire its checks into `mise run check` and CI, and fill in the project sections of AGENTS.md. Use once per project, after the kickoff skill, or when the stack changes.
+description: Set up a new project's code and agent layer after kickoff - create the app with the stack's own tools, wire its checks into `mise run check` and CI, settle task tracking, and fill in the project sections of AGENTS.md. Use once per project, after the kickoff skill, or when the stack changes.
 ---
 
 # Project setup
@@ -20,8 +20,6 @@ first session, and AGENTS.md says only what the repo can't show.
 - Check that the stack's tools are installed (`<tool> --version`).
 - If mise can install a tool, propose pinning it in `mise.toml` under
   `[tools]`, so the sandbox, CI and other machines get the same version.
-- `mise.toml` already pins Node for Backlog.md; if the stack needs another
-  Node version, change that pin instead of adding a second one.
 - Anything that installs outside the repo needs the user's OK first. If a
   tool is missing and can't go through mise, stop and say what to install.
 
@@ -54,16 +52,19 @@ Recommended skills, installed only when the condition holds:
   `mise.toml` install there automatically; for anything else, add a setup
   step to the workflow.
 
-## 6. AGENTS.md
+## 6. Project management
+- Run the project-management skill: it decides with the user how tasks
+  are tracked and adds its line to AGENTS.md.
+
+## 7. AGENTS.md
 - Fill in the placeholders in the project sections, above "Working
   agreements", following the guide. Run every command you write down.
-  Keep the Backlog.md line under Commands.
 - Write down how to run a single test, and how long the full run takes.
 - Delete placeholder lines and sections that have nothing non-obvious to say.
 - Never edit the "Working agreements" section: it is maintained in the blueprint.
 - If `docs/architecture.md` exists, make it match the generated structure.
 
-## 7. Finish
+## 8. Finish
 - Show the user the AGENTS.md project sections for review, and ask them to
   cut what they don't need: unedited generated files work worse.
 - Commit according to the Git rules in AGENTS.md.

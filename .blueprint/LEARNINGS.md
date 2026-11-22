@@ -284,6 +284,7 @@ project. Pulling centrally needs no token for agentic in any sandbox.
 project's complaint waits until a second project hits the same thing.
 
 ## 2026-11-22 · Topic 4 · Tasks live in the repo, with Backlog.md
+**Superseded:** same day, by "Task tracking is decided per project".
 **Decision:** Every project tracks tasks with Backlog.md: one Markdown file
 per task in `backlog/`, a pinned version in `mise.toml` (1.55.3, with Node),
 and a shipped `backlog/config.yml` with `auto_commit: false` and
@@ -306,3 +307,18 @@ CLI (pinned) after asking me.
 **Why:** The blueprint stays stack-agnostic, and projects without a UI never
 carry the skill. The `skills` CLI already uses our layout (`.agents/skills/`
 plus a `.claude/skills/` link) and pins the source commit in `skills-lock.json`.
+
+## 2026-11-22 · Topic 4 · Task tracking is decided per project
+**Decision:** No task tool in the blueprint. A `project-management` skill,
+called from project-setup, picks the tracking per project: fixed criteria
+(sandbox without tokens, any harness, leaves agent files alone, no own
+commits, pinnable) applied to a candidate list with a "last checked" date.
+It researches again only when the list is older than three months. Backlog.md
+is the current recommendation for products; small projects keep a list in
+`docs/project.md`. Node, Backlog.md and `backlog/config.yml` left the blueprint.
+**Why:** Making Backlog.md the default cost every project a Node install,
+gave one-off projects a tool they don't need, and was decided before any real
+project used it. Tools here change monthly; criteria don't.
+**Learned:** When the field moves fast, put the criteria and the testing
+procedure in the blueprint, not the choice. A dated candidate list avoids
+re-researching in every project, and harvest keeps it current.
