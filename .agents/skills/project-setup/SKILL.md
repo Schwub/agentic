@@ -35,6 +35,9 @@ first session, and AGENTS.md says only what the repo can't show.
   `check:test`). `mise run check` runs every `check:*` task, locally and in CI.
 - Small projects: the stack's analyzer or linter and its tests are enough.
   Products: add formatting, type checks and a build where the stack has them.
+- Maintainability: use the stack's recommended strict lint set rather than
+  the minimum, and add checks for unused code and unused dependencies where
+  the stack has tools for them. Products may add complexity limits.
 - Run `mise run check` and make it pass before you finish.
 - CI (`.github/workflows/check.yml`) runs `mise run check`. Tools pinned in
   `mise.toml` install there automatically; for anything else, add a setup

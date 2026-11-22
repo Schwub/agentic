@@ -10,8 +10,8 @@ instructions work, with the skills and the task tracking it needs. Each step
 is its own skill; this one runs them in order and keeps track.
 
 ## Steps
-1. **Kickoff** - run the kickoff skill: interview, `docs/project.md`
-   (and `docs/architecture.md` for products).
+1. **Kickoff** - run the kickoff skill: interview, `docs/project.md` and
+   `docs/architecture.md`.
 2. **Project** - run the project-setup skill: the app from the stack's
    generator, `check:*` tasks, the project sections of AGENTS.md.
 3. **Skills** - run the find-skills skill for the stack decided in kickoff.

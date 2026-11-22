@@ -19,8 +19,8 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         personal layer into the sandbox; `mise run agent` as the launcher
 - [ ] 3. Workflow loop: explore → plan → implement → verify → review (deliver skill, done);
         skills, prompts, subagents; git & PR flow; codebase health:
-        review pass per change, architecture-review skill (proposes
-        refactorings; manual or scheduled → Topic 5), intended architecture in docs/architecture.md,
+        review pass per change (deliver), software-design and tech-debt skills
+        (done; tech-debt could later run on a schedule → Topic 5), intended architecture in docs/architecture.md,
         linters and dead-code checks in pre-commit/CI; first skills
         (done, refine in the pilot): kickoff (interview → docs/project.md,
         docs/architecture.md for products) and project-setup (app, check:*

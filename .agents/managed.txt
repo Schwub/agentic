@@ -9,6 +9,8 @@
 .agents/skills/ux-design
 .agents/skills/deliver
 .agents/skills/setup
+.agents/skills/software-design
+.agents/skills/tech-debt
 .claude/skills/kickoff
 .claude/skills/project-setup
 .claude/skills/project-management
@@ -16,4 +18,6 @@
 .claude/skills/ux-design
 .claude/skills/deliver
 .claude/skills/setup
+.claude/skills/software-design
+.claude/skills/tech-debt
 .github/workflows/check.yml
