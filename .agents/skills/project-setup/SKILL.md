@@ -61,6 +61,6 @@ first session, and AGENTS.md says only what the repo can't show.
   cut what they don't need: unedited generated files work worse.
 - Commit according to the Git rules in AGENTS.md.
 - Next step for the user: if `docs/project.md` names a user interface, run
-  the ux-design skill before building features.
+  the ux-design skill; then the deliver skill for each piece of work.
 - If anything in this skill was wrong, missing or slowed you down, add a
   note to `docs/blueprint-feedback.md`.

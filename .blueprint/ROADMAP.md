@@ -17,7 +17,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         secrets, models & cost, integrations (MCP vs CLI); Docker Sandboxes
         (sbx, clone mode) as the default for real tasks, a kit carrying the
         personal layer into the sandbox; `mise run agent` as the launcher
-- [ ] 3. Workflow loop: explore → plan → implement → verify → review;
+- [ ] 3. Workflow loop: explore → plan → implement → verify → review (deliver skill, done);
         skills, prompts, subagents; git & PR flow; codebase health:
         review pass per change, architecture-review skill (proposes
         refactorings; manual or scheduled → Topic 5), intended architecture in docs/architecture.md,

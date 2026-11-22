@@ -7,9 +7,11 @@
 .agents/skills/project-management
 .agents/skills/find-skills
 .agents/skills/ux-design
+.agents/skills/deliver
 .claude/skills/kickoff
 .claude/skills/project-setup
 .claude/skills/project-management
 .claude/skills/find-skills
 .claude/skills/ux-design
+.claude/skills/deliver
 .github/workflows/check.yml

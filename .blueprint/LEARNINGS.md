@@ -369,3 +369,17 @@ hand-merging hurts), agentic as a git remote (template repos have unrelated
 histories), the skills CLI (skills only).
 **Learned:** Write test helpers for the Mac too: GNU-only `sed` would have
 passed in CI and failed on my machine.
+
+## 2026-11-22 · Topic 3 · One deliver skill for the work loop
+**Decision:** A `deliver` skill runs each piece of work: propose the next
+step, frame it with acceptance criteria and a depth (small, standard,
+large), then research, design, implement, verify, review and finish, running
+only the steps the depth needs. It stops for my decision after picking,
+after framing and after design, and before any deployment. It calls the
+existing skills (ux-design, find-skills, frontend-design) instead of
+repeating them. Review happens in a fresh context; large work gets a feature
+note in `docs/features/` so another session can continue.
+**Why:** The roadmap's workflow loop, made concrete. Fixed stops keep me in
+control without a process so heavy that small fixes drown in it.
+**Learned:** Deployment stays generic: the skill uses whatever deploy command
+AGENTS.md documents, so it works before a project has one.
