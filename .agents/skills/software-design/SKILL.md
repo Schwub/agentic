@@ -1,6 +1,6 @@
 ---
 name: software-design
-description: Find the best approach for a change before coding - understand the existing code and intended architecture, look for established solutions, compare two or three approaches against fixed criteria, let the user decide, and write a short design with a test plan. Use for any change that needs more than a trivial edit; the deliver skill calls it.
+description: Choose the approach for a change before coding - compare two or three options against the codebase's patterns and intended architecture, let the user decide, and write a short design with a test plan. Use when deliver calls it or the user asks.
 ---
 
 # Software design
@@ -32,7 +32,9 @@ change, chosen deliberately rather than by habit.
     imaginable one. No abstractions for hypothetical needs.
   - **Dependencies and risks:** new packages, migrations, performance where
     it matters.
-- Recommend one with the reason. **Stop:** the user decides.
+- Recommend one with the reason and a sketch of its design (where the code
+  goes, main interfaces, how it's tested), so the user decides once.
+  **Stop:** the user decides.
 
 ## 4. Write the design
 - Where the code goes (modules, files), interfaces and data, error

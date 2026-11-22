@@ -199,7 +199,9 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 
 `mise run check` also tests `init` and the update on throwaway repos,
-including that neither runs in the blueprint itself.
+including that neither runs in the blueprint itself, and checks that every
+skill has valid frontmatter, a Claude Code link and an entry in
+`.agents/managed.txt`.
 
 ## Requirements
 

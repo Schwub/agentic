@@ -1,6 +1,6 @@
 ---
 name: find-skills
-description: Find, vet and install third-party skills that fit this project's stack and decisions - framework, platforms, testing, release, user interface. Proposes a few vetted candidates and installs only what the user approves. Use during project setup, or when the stack or scope changes.
+description: Find, vet and install third-party skills for the project's stack; proposes a few and installs only what the user approves. Use when setup or deliver calls it, or the user asks.
 ---
 
 # Find skills

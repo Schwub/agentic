@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Take the next piece of work from idea to done - propose the next step from the tasks or docs, agree the details with the user, then research, design, implement, test, review and, if the project has a deployment, deploy. Runs only the steps the work needs. Use when asked what's next or to build a feature or fix.
+description: Take the next piece of work from proposal to done - propose the next step, agree it with the user, then design, build, verify and review it, running only the steps the work needs. Use when the user asks what's next or invokes deliver.
 ---
 
 # Deliver
@@ -45,7 +45,8 @@ doesn't need a design review; a new subsystem does.
 - Large work gets a feature note in `docs/features/<name>.md` with the
   criteria, design and plan, so a fresh session can continue it; split it
   into tasks if the project tracks tasks.
-- **Stop:** no code until the user agrees with the design.
+- **Stop:** no code until the user agrees with the design. When
+  software-design already got that agreement, don't ask again.
 
 ## 5. Implement
 - Small steps, each leaving the code working. Write the test first where

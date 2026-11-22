@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up a new project's code and agent layer after kickoff - create the app with the stack's own tools, wire its checks into `mise run check` and CI, and fill in the project sections of AGENTS.md. Use once per project, after the kickoff skill, or when the stack changes.
+description: Create the app with the stack's own tools, wire its checks into mise run check and CI, and fill in the project sections of AGENTS.md. Use when setup calls it or the user asks after a stack change.
 ---
 
 # Project setup

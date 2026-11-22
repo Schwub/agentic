@@ -1,6 +1,6 @@
 ---
 name: tech-debt
-description: Review the codebase for technical debt and architecture drift, record it in docs/tech-debt.md, propose cleanups and refactorings ranked by value and risk, and carry out the approved quick cleanups. Run regularly; the deliver skill suggests it when a review is due.
+description: Review the codebase for technical debt and drift from docs/architecture.md, record it in docs/tech-debt.md, and carry out the cleanups the user approves. Use when the user asks or deliver suggests a review.
 ---
 
 # Tech debt

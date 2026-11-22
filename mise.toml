@@ -19,6 +19,10 @@ run = ".agents/update.sh"
 description = "Test init on a throwaway repo"
 run = ".blueprint/init.test.sh"
 
+[tasks."check:skills"]
+description = "Check skill frontmatter, links and the managed list"
+run = ".blueprint/skills.test.sh"
+
 [tasks."check:update"]
 description = "Test the update on a throwaway project"
 run = ".blueprint/update.test.sh"

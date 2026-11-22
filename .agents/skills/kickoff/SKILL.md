@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Clarify what a new project is about by interviewing the user, then write docs/project.md and docs/architecture.md. Use at the start of a project, or when its goal, scope or stack is unclear or changes. Writes docs only, no code.
+description: Interview the user about a project and write docs/project.md and docs/architecture.md - goal, users, scope, constraints, stack. Docs only, no code. Use when setup calls it or the user asks to revisit goal or scope.
 ---
 
 # Kickoff
@@ -82,6 +82,5 @@ Show the user a short summary of what you wrote and ask for corrections.
 Don't edit `AGENTS.md` or create code; that is the project-setup skill's job.
 
 ## 5. Finish
-- Next step for the user: run the project-setup skill.
 - If anything in this skill was wrong, missing or slowed you down, add a
   note to `docs/blueprint-feedback.md`.

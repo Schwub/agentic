@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up a new project from start to ready - run the kickoff, project-setup, find-skills and project-management skills in order, with the user deciding at each step. Use once, right after init. For each piece of work afterwards, use the deliver skill.
+description: Set up a new project once, right after init - runs the kickoff, project-setup, find-skills and project-management skills in order, pausing for the user after each.
 ---
 
 # Setup
