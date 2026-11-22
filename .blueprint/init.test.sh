@@ -26,7 +26,7 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
 grep -q 'agentic:update' mise.toml || fail "update task removed"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
-for s in kickoff project-setup project-management find-skills ux-design; do
+for s in kickoff project-setup project-management find-skills ux-design deliver setup; do
   [ -f ".claude/skills/$s/SKILL.md" ] || fail "skill $s not reachable from .claude/skills/"
 done
 

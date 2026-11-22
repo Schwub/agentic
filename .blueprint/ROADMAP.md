@@ -1,7 +1,7 @@
 # Roadmap
 
-Goal: a personal project blueprint. Clone it to start a new project with the
-agentic layer included; adapt it once the tech stack is known.
+Goal: a personal project blueprint. Create new projects from it (GitHub
+template) with the agentic layer included; adapt them once the stack is known.
 Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 ## Topics
@@ -17,7 +17,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         secrets, models & cost, integrations (MCP vs CLI); Docker Sandboxes
         (sbx, clone mode) as the default for real tasks, a kit carrying the
         personal layer into the sandbox; `mise run agent` as the launcher
-- [ ] 3. Workflow loop: explore → plan → implement → verify → review;
+- [ ] 3. Workflow loop: explore → plan → implement → verify → review (deliver skill, done);
         skills, prompts, subagents; git & PR flow; codebase health:
         review pass per change, architecture-review skill (proposes
         refactorings; manual or scheduled → Topic 5), intended architecture in docs/architecture.md,
@@ -47,7 +47,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         fine-grained token for sandboxes (contents + PRs, no Workflows/Admin); `mise bootstrap` for the host
         machine (packages, ~/.claude link), dry-run first, tested in a
         disposable sbx sandbox
-- [ ] 7. Pilot project: create a repo from the template, create a Flutter app, feed lessons back;
+- [ ] 7. Pilot project (started: Flutter app created from the template): feed lessons back;
         note every line of the working agreements in AGENTS.md an agent misreads or ignores;
         Flutter app: verify Flutter on Linux arm64 in sbx (analyze, unit and
         widget tests, codegen); iOS/Android builds and device tests on the host;
@@ -55,21 +55,18 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 ## Open questions (review 2026-11-21)
 
-- Pilot earlier? `init`, kickoff and project-setup exist; start the pilot
-  before designing Topics 3–6 without a real project.
 - Verify hands-on that sbx only sees project-level config and that
   `sbx run --clone claude .` works; the restructure depends on it. If a kit
   can carry personal config, do the working agreements belong in the project?
 - Push policy: working agreements say never push from a sandbox; Topic 6
   plans a token with contents + PR rights.
-- Environments: how does an agent know it is in a clone-mode sandbox? What
-  applies in cloud sessions, whose harness says commit and push?
+- Environments: how does an agent know it is in a clone-mode sandbox?
+  (Cloud sessions have their own Git rule.)
 - Repo is named `agentic`, README says `agentic-blueprint`.
 - Two products? Topics 4–5 and `mise bootstrap` configure my machine, not a
   project. Mark per topic what lands in the blueprint and what in a host setup.
 - sbx is one vendor's sandbox and pi support is unknown; compare with a plain
   container before building more on it.
-- Does Claude Code read `.agents/skills/` natively, or does it need a symlink?
 
 ## Ongoing
 
