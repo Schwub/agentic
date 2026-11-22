@@ -52,6 +52,15 @@ doesn't need a design review; a new subsystem does.
 ## 6. Verify
 - Run `mise run check`. Run the app or the affected part where possible and
   check every acceptance criterion yourself.
+- UI changes, in addition:
+  - Compare the built screens with the wireframes in `docs/design/`,
+    screen by screen and state by state (empty, loading, error, filled).
+  - Take screenshots at the target sizes (phone, tablet if supported, dark
+    mode if the app has it) and look at them; fix what looks wrong.
+  - Run the stack's automated accessibility checks where it has them
+    (e.g. Flutter's tap target, label and text contrast guidelines in
+    widget tests); otherwise check those three by hand.
+  - Keep the screenshots for the review and show them to the user.
 
 ## 7. Review (Standard and Large)
 - Review in a fresh context that didn't write the code: a read-only

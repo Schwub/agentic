@@ -383,3 +383,17 @@ note in `docs/features/` so another session can continue.
 control without a process so heavy that small fixes drown in it.
 **Learned:** Deployment stays generic: the skill uses whatever deploy command
 AGENTS.md documents, so it works before a project has one.
+
+## 2026-11-22 · Topic 3 · Two entry points, seven building blocks
+**Decision:** `setup` (once) runs kickoff, project-setup, find-skills and
+project-management in order, pausing after each; `deliver` (often) runs the
+work loop and calls ux-design. The building blocks stay separate skills that
+can run on their own; project-setup no longer calls other skills, so nothing
+runs twice. ux-design verifies its wireframes (coverage of states, usability
+heuristics, accessibility, rendered screenshots) before I see them; deliver
+verifies built UI against the wireframes with screenshots and the stack's
+accessibility checks.
+**Why:** I start a project once and deliver many times; two commands match
+that. Separate building blocks keep re-running one part (e.g. the kickoff
+after a scope change) easy. An agent that judges HTML or UI it hasn't
+rendered misses what a screenshot shows at a glance.

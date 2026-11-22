@@ -19,11 +19,8 @@ decision and why.
 flowchart TD
     BP["agentic<br/>(this template)"] -->|"gh repo create --template"| NEW["new repo"]
     NEW -->|"mise run init"| PRJ["project skeleton"]
-    PRJ -->|"kickoff skill"| DOCS["docs/project.md<br/>docs/architecture.md"]
-    DOCS -->|"project-setup skill"| APP["app, checks,<br/>filled-in AGENTS.md"]
-    APP -->|"ux-design skill<br/>(apps with a UI)"| UX["docs/design/<br/>flows, screens, wireframes"]
-    UX --> WORK["deliver skill: next step,<br/>agreed, built, reviewed"]
-    APP -->|"no UI"| WORK
+    PRJ -->|"setup skill, once"| APP["docs, app, checks, AGENTS.md,<br/>skills, task tracking"]
+    APP -->|"deliver skill, often"| WORK["next step agreed, designed,<br/>built, verified, reviewed"]
     WORK -->|"notes"| FB["docs/blueprint-feedback.md"]
     FB -->|"harvest skill"| PR["pull request<br/>on agentic"]
     PR -->|"I review and merge"| BP
@@ -41,9 +38,9 @@ git push
 mise run agent
 ```
 
-In the agent, run `/kickoff`, then `/project-setup`, then `/ux-design` if the
-project has a user interface. After that, `/deliver` takes each next piece of
-work from proposal to done.
+In the agent, run `/setup` once. After that, `/deliver` takes each next piece
+of work from proposal to done. Both run the smaller skills below in order;
+each of those can also be run on its own.
 
 - **`mise trust`** allows mise to load the project's `mise.toml`, which can run code.
 - **`mise run init`** turns the copy into a project. It puts the AGENTS.md
@@ -74,9 +71,10 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 | `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
 | `project-management` | During project-setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
 | `find-skills` | During project-setup, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
-| `ux-design` | After project-setup for apps with a UI, and before features with new screens | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; I review before feature code. |
+| `ux-design` | Called by deliver for features with new screens, or on its own | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; verified against a coverage, usability and accessibility checklist and rendered before I review it. |
+| `setup` | Once, after init | Runs kickoff, project-setup, find-skills and project-management in order, pausing after each. |
 | `deliver` | For every next piece of work | Proposes the next step from the tasks or docs, agrees goal, criteria and depth with me, then runs only the steps the work needs: research, design (calling ux-design), implementation with tests, checks, an independent review in a fresh context, and deployment if the project has one and I say so. |
-| `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down; calls find-skills and project-management. |
+| `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
 Skills follow the [Agent Skills](https://agentskills.io) standard and live in

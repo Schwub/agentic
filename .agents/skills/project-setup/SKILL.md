@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up a new project's code and agent layer after kickoff - create the app with the stack's own tools, wire its checks into `mise run check` and CI, settle task tracking, and fill in the project sections of AGENTS.md. Use once per project, after the kickoff skill, or when the stack changes.
+description: Set up a new project's code and agent layer after kickoff - create the app with the stack's own tools, wire its checks into `mise run check` and CI, and fill in the project sections of AGENTS.md. Use once per project, after the kickoff skill, or when the stack changes.
 ---
 
 # Project setup
@@ -23,18 +23,14 @@ first session, and AGENTS.md says only what the repo can't show.
 - Anything that installs outside the repo needs the user's OK first. If a
   tool is missing and can't go through mise, stop and say what to install.
 
-## 3. Skills for this project
-- Run the find-skills skill: it searches and vets third-party skills for
-  this project's stack and installs the ones the user approves.
-
-## 4. Create the app
+## 3. Create the app
 - Use the stack's own generator (e.g. `flutter create .`, `npm create ...`)
   in the repo root, or in one folder per part for multi-part projects.
 - Keep `AGENTS.md`, `README.md` and `docs/`. Merge the generator's
   `.gitignore` entries into the existing one instead of replacing it.
 - Prefer the generator's defaults; change them only for a decision in the docs.
 
-## 5. Checks
+## 4. Checks
 - Add one mise task per check, named `check:<name>` (e.g. `check:lint`,
   `check:test`). `mise run check` runs every `check:*` task, locally and in CI.
 - Small projects: the stack's analyzer or linter and its tests are enough.
@@ -44,11 +40,7 @@ first session, and AGENTS.md says only what the repo can't show.
   `mise.toml` install there automatically; for anything else, add a setup
   step to the workflow.
 
-## 6. Project management
-- Run the project-management skill: it decides with the user how tasks
-  are tracked and adds its line to AGENTS.md.
-
-## 7. AGENTS.md
+## 5. AGENTS.md
 - Fill in the placeholders in the project sections, above "Working
   agreements", following the guide. Run every command you write down.
 - Write down how to run a single test, and how long the full run takes.
@@ -56,11 +48,9 @@ first session, and AGENTS.md says only what the repo can't show.
 - Never edit the "Working agreements" section: it is maintained in the blueprint.
 - If `docs/architecture.md` exists, make it match the generated structure.
 
-## 8. Finish
+## 6. Finish
 - Show the user the AGENTS.md project sections for review, and ask them to
   cut what they don't need: unedited generated files work worse.
 - Commit according to the Git rules in AGENTS.md.
-- Next step for the user: if `docs/project.md` names a user interface, run
-  the ux-design skill; then the deliver skill for each piece of work.
 - If anything in this skill was wrong, missing or slowed you down, add a
   note to `docs/blueprint-feedback.md`.

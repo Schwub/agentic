@@ -43,14 +43,27 @@ screen group:
 - Touch targets of at least 48 px, every input labelled.
 - Small projects: wireframe only screens whose layout isn't obvious.
 
-## 5. Review
-- Walk the user through the flows and wireframes, flow by flow. Ask what
-  is missing or wrong, then update the documents.
+## 5. Verify before showing it
+- Coverage: every step of every flow has a screen, and every screen shows
+  its empty, loading and error states where they can occur.
+- Usability: check each screen against the common heuristics - visible
+  status and feedback, familiar words, undo and cancel, consistency, error
+  prevention and clear error messages, recognition over recall.
+- Platform and accessibility: the platform's conventions, touch targets,
+  labelled inputs, a sensible reading and focus order.
+- Look at what you made: where a browser is available, open the wireframes
+  at the target device size and take screenshots; fix what looks wrong.
+  Don't judge HTML you haven't rendered.
+
+## 6. Review
+- Show the screenshots, then walk the user through the flows and
+  wireframes, flow by flow. Ask what is missing or wrong, then update the
+  documents.
 - Record decisions that change scope or structure in the decisions of
   `docs/architecture.md`, or in `docs/project.md` if there is none.
 - No feature code until the user agrees with the design.
 
-## 6. Finish
+## 7. Finish
 - If the project tracks tasks, add one task per screen or flow.
 - When building, keep `docs/design/` in step with what is built.
 - If anything in this skill was wrong, missing or slowed you down, add a
