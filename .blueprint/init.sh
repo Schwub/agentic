@@ -31,10 +31,13 @@ One entry per finding: date, what happened, which rule or skill, suggestion.
 Only what would help other projects; project-specific fixes go in AGENTS.md.
 EOF
 
+sed "s/^project_name: .*/project_name: \"$name\"/" backlog/config.yml > backlog/config.yml.new
+mv backlog/config.yml.new backlog/config.yml
+
 sed '/^# Blueprint only/,$d' mise.toml > mise.toml.new
 mv mise.toml.new mise.toml
 
 git rm -rq .blueprint .agents/skills/harvest .claude/skills/harvest
-git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md
+git add AGENTS.md README.md mise.toml docs/blueprint-feedback.md backlog/config.yml
 git commit -q -m "Init $name from the blueprint"
 echo "Initialised '$name'. Next: push, start the agent (mise run agent) and run the kickoff skill, then project-setup."

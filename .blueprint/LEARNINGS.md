@@ -282,3 +282,27 @@ project repos. The feedback rule moved from "Engineering excellence" to
 project. Pulling centrally needs no token for agentic in any sandbox.
 **Learned:** "Watch" encodes the second-occurrence rule across projects: one
 project's complaint waits until a second project hits the same thing.
+
+## 2026-11-22 · Topic 4 · Tasks live in the repo, with Backlog.md
+**Decision:** Every project tracks tasks with Backlog.md: one Markdown file
+per task in `backlog/`, a pinned version in `mise.toml` (1.55.3, with Node),
+and a shipped `backlog/config.yml` with `auto_commit: false` and
+`remote_operations: false`. Kickoff creates the first tasks; the AGENTS.md
+template tells agents how to find, close and add tasks.
+**Why:** Sandbox agents have no GitHub token, so tasks must be files. Any
+harness can read them, with or without the CLI, and I still get a board.
+**Alternatives:** Beads (a database with migrations; rewrites AGENTS.md and
+installs hooks by default), GitHub Issues and Linear (need a token in the
+sandbox; revisit when others join), a plain TODO file (no structure).
+**Learned:** Pin a version that has been out for a while: four releases
+came out the day I looked. Test the settings that touch git before adopting
+a tool; the commit default was the deciding fact.
+
+## 2026-11-22 · Topic 3 · Project-setup installs skills that fit the project
+**Decision:** Kickoff records whether there is a user interface;
+project-setup then proposes recommended skills from a table, starting with
+Anthropic's `frontend-design` for UI projects, installed with the `skills`
+CLI (pinned) after asking me.
+**Why:** The blueprint stays stack-agnostic, and projects without a UI never
+carry the skill. The `skills` CLI already uses our layout (`.agents/skills/`
+plus a `.claude/skills/` link) and pins the source commit in `skills-lock.json`.
