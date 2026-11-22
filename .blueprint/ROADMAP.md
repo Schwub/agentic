@@ -83,6 +83,6 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
 
 ## Ideas for later
 
-- Personas / specialist agents with their own tooling, e.g. a designer
-  agent that always starts with wireframes and uses paper.design.
-  To discuss and challenge (fits near Topic 3: skills, subagents).
+- Personas: decided against (see LEARNINGS 2026-11-22); the designer idea
+  became the ux-design skill. Independent review in a fresh session or
+  subagent stays planned in Topic 3.

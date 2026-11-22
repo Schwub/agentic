@@ -337,3 +337,17 @@ one row. Same lesson as task tracking: fix the criteria, not the list.
 and Flutter MCP server. The skills.sh directory has no review process, so
 "most installed" is no vetting. Skills that serve a later decision
 (localisation, routing) are installed when that decision is made.
+
+## 2026-11-22 · Topic 3 · Our own ux-design skill, no personas
+**Decision:** A `ux-design` skill plans apps with a UI before feature code:
+Mermaid user flows with unhappy paths, a screen list with navigation, and
+grayscale self-contained HTML wireframes in `docs/design/`, reviewed by me.
+project-setup points to it as the next step. No persona prompts.
+**Why:** Nothing planned the experience between kickoff's "what" and
+frontend-design's "how it looks". The best community option (ghaida/intent's
+journey + wireframe, CC0, active) is two 440-line skills from an 18-skill
+family; ours is short and writes where our structure expects. Personas
+("you are a senior designer") change little with current models; what makes
+a specialist useful is a procedure and tools, which is what a skill is.
+**Alternatives:** ghaida/intent (kept as a reference to borrow from),
+ThomasPraun/ux-flow-designer (right scope, unmaintained since February).

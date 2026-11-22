@@ -21,7 +21,9 @@ flowchart TD
     NEW -->|"mise run init"| PRJ["project skeleton"]
     PRJ -->|"kickoff skill"| DOCS["docs/project.md<br/>docs/architecture.md"]
     DOCS -->|"project-setup skill"| APP["app, checks,<br/>filled-in AGENTS.md"]
-    APP --> WORK["agents work<br/>in a sandbox"]
+    APP -->|"ux-design skill<br/>(apps with a UI)"| UX["docs/design/<br/>flows, screens, wireframes"]
+    UX --> WORK["agents work<br/>in a sandbox"]
+    APP -->|"no UI"| WORK
     WORK -->|"notes"| FB["docs/blueprint-feedback.md"]
     FB -->|"harvest skill"| PR["pull request<br/>on agentic"]
     PR -->|"I review and merge"| BP
@@ -39,7 +41,8 @@ git push
 mise run agent
 ```
 
-In the agent, run `/kickoff`, then `/project-setup`.
+In the agent, run `/kickoff`, then `/project-setup`, then `/ux-design` if the
+project has a user interface.
 
 - **`mise trust`** allows mise to load the project's `mise.toml`, which can run code.
 - **`mise run init`** turns the copy into a project. It puts the AGENTS.md
@@ -70,6 +73,7 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 | `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
 | `project-management` | During project-setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
 | `find-skills` | During project-setup, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
+| `ux-design` | After project-setup for apps with a UI, and before features with new screens | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; I review before feature code. |
 | `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down; calls find-skills and project-management. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
