@@ -39,10 +39,8 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 [ -f docs/blueprint-feedback.md ] || fail "feedback file missing"
 ! grep -q 'init\|Blueprint only' mise.toml || fail "blueprint-only tasks left in mise.toml"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
-grep -qx 'project_name: "my-app"' backlog/config.yml || fail "backlog project name not set"
-backlog task list --plain >/dev/null || fail "backlog can't read the task folder"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
-for s in kickoff project-setup; do
+for s in kickoff project-setup project-management; do
   [ -f ".claude/skills/$s/SKILL.md" ] || fail "skill $s not reachable from .claude/skills/"
 done
 

@@ -30,7 +30,7 @@ Main purpose: learning. Decisions and lessons go in LEARNINGS.md.
         several runs each (check `claude plugin eval` before building our own);
         uniform project commands via mise tasks (`mise run test`, `mise run check`);
         CI (`mise run check` on every push) as the main quality gate (done)
-- [ ] 4. Tasks & knowledge: tasks decided (Backlog.md, see research/04-tasks.md);
+- [ ] 4. Tasks & knowledge: tasks decided per project (project-management skill, research/04-tasks.md);
         still open: Obsidian vs alternatives for knowledge,
         agent memory across sessions; refactoring proposals become tasks
 - [ ] 5. Terminal tools: parallel agents, worktrees, multiplexers,

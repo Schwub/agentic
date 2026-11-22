@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Clarify what a new project is about by interviewing the user, then write docs/project.md (and docs/architecture.md for larger projects) and the first tasks. Use at the start of a project, or when its goal, scope or stack is unclear or changes. Writes docs and tasks only, no code.
+description: Clarify what a new project is about by interviewing the user, then write docs/project.md (and docs/architecture.md for larger projects). Use at the start of a project, or when its goal, scope or stack is unclear or changes. Writes docs only, no code.
 ---
 
 # Kickoff
@@ -66,7 +66,8 @@ drop any that have nothing to say.
 `docs/project.md` (always):
 - **Goal** (what and why), **Users**, **Done means** (first version),
   **Out of scope**, **Constraints**, **Stack** (choice and the reason),
-  **Interface** (the kind of user interface, or "none"), **Open questions**.
+  **Interface** (the kind of user interface, or "none"), **Open questions**,
+  **First steps** (a short list to start with).
 - Product only: **Problem and alternatives**, **Core use cases**,
   **Success measures**, **Risks and assumptions**, **Milestones**.
 
@@ -75,10 +76,6 @@ drop any that have nothing to say.
 - **Decisions:** one entry per decision with date, choice, reason and the
   alternatives considered.
 - **Keep simple:** what must not grow complex, so later reviews can check it.
-
-Then create the first tasks: one `backlog task create "<title>" --ac "<criterion>"`
-per first step, each with acceptance criteria that can be checked. Small
-projects need a handful; products start with the first milestone only.
 
 Show the user a short summary of what you wrote and ask for corrections.
 Don't edit `AGENTS.md` or create code; that is the project-setup skill's job.

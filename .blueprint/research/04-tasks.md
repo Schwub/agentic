@@ -1,5 +1,8 @@
 # Task tracking for agent-driven projects (November 2026)
 
+Outcome: no fixed tool. The criteria and candidates below moved into
+`.agents/skills/project-management/candidates.md`, which projects use to decide.
+
 Question: where do a project's tasks live, so that I and any agent (Claude
 Code, pi) can read and update them, also inside a sandbox without a GitHub
 token, for small one-off projects and for products alike?
