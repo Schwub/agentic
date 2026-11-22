@@ -21,7 +21,9 @@ flowchart TD
     NEW -->|"mise run init"| PRJ["project skeleton"]
     PRJ -->|"kickoff skill"| DOCS["docs/project.md<br/>docs/architecture.md"]
     DOCS -->|"project-setup skill"| APP["app, checks,<br/>filled-in AGENTS.md"]
-    APP --> WORK["agents work<br/>in a sandbox"]
+    APP -->|"ux-design skill<br/>(apps with a UI)"| UX["docs/design/<br/>flows, screens, wireframes"]
+    UX --> WORK["agents work<br/>in a sandbox"]
+    APP -->|"no UI"| WORK
     WORK -->|"notes"| FB["docs/blueprint-feedback.md"]
     FB -->|"harvest skill"| PR["pull request<br/>on agentic"]
     PR -->|"I review and merge"| BP
@@ -39,7 +41,8 @@ git push
 mise run agent
 ```
 
-In the agent, run `/kickoff`, then `/project-setup`.
+In the agent, run `/kickoff`, then `/project-setup`, then `/ux-design` if the
+project has a user interface.
 
 - **`mise trust`** allows mise to load the project's `mise.toml`, which can run code.
 - **`mise run init`** turns the copy into a project. It puts the AGENTS.md
@@ -70,6 +73,7 @@ There is deliberately no `CLAUDE.md`. Claude Code would then ignore
 | `kickoff` | Start of a project, or when goal or scope change | Interviews me at small or product depth, challenges vague answers, writes `docs/project.md` (and `docs/architecture.md` for products). No code. |
 | `project-management` | During project-setup, or when a project outgrows its tracking | Picks how tasks are tracked, from a list in `docs/project.md` to a task tool, against fixed criteria; sets it up and records why. |
 | `find-skills` | During project-setup, or when the stack changes | Searches for third-party skills that fit the stack, vets source, licence, maintenance and content, proposes two to four and installs the ones I approve. |
+| `ux-design` | After project-setup for apps with a UI, and before features with new screens | User flows with error and empty states, a screen list with navigation, grayscale HTML wireframes in `docs/design/`; I review before feature code. |
 | `project-setup` | After kickoff, or when the stack changes | Creates the app with the stack's generator, adds `check:*` tasks, fills in `AGENTS.md` and runs every command it writes down; calls find-skills and project-management. |
 | `harvest` | Here only, e.g. weekly | Reads the feedback of all projects and proposes blueprint changes as one pull request. Removed from projects by `init`. |
 
@@ -126,6 +130,23 @@ skill pulls the notes in:
 - **Watch** what happened once, until a second project hits it.
 - **Reject** what is project-specific, with the reason.
 
+### Updates from the blueprint
+Projects pull improvements with `mise run agentic:update`. It overwrites the
+*managed* files, those listed in `.agents/managed.txt` (guard, the
+blueprint's skills, CI workflow) plus the "Working agreements" section of
+`AGENTS.md`, and removes managed skills the blueprint dropped. It records
+the blueprint commit in `.agents/blueprint-version`, stages everything for
+review and never commits. Project-owned files (`mise.toml`,
+`.claude/settings.json`, `.gitignore`, the project sections of `AGENTS.md`)
+are never touched; it only shows where they differ from the blueprint.
+Third-party skills update separately with `npx skills update`.
+
+A project created before the update existed starts it once:
+
+```sh
+git fetch https://github.com/Schwub/agentic main && git show FETCH_HEAD:.agents/update.sh | sh
+```
+
 ## Harness-agnostic by design
 
 ```mermaid
@@ -160,7 +181,8 @@ adapter. Claude Code is supported today. pi reads `AGENTS.md` and
 | `AGENTS.md` | Instructions for agents working here, then the working agreements |
 | `.agents/` | Guard and its tests, skills (with the AGENTS.md template and guide in `project-setup/`) |
 | `.claude/` | Claude Code adapter: settings with the guard hook, skill symlinks |
-| `mise.toml` | `agent`, `check` and `check:*`; below "Blueprint only": `init` and its test |
+| `mise.toml` | `agent`, `check`, `check:*`, `agentic:update`; below "Blueprint only": `init` and the tests of `init` and the update |
+| `.agents/managed.txt`, `.agents/update.sh` | What projects share with the blueprint, and the update that copies it |
 | `.github/workflows/check.yml` | CI |
 | `.blueprint/` | Roadmap, decision log, research, `init`, harvest record; removed by `init` |
 

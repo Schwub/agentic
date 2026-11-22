@@ -1,22 +1,7 @@
 #!/bin/sh
 # Runs init on throwaway copies of the working tree, as if just created from the template.
 set -eu
-src=$(cd "$(dirname "$0")/.." && pwd)
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com
-export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
-
-fail() { echo "FAIL: $1" >&2; exit 1; }
-
-# A one-commit repo with the working tree's files, like one made from the template.
-fresh_repo() {
-  mkdir "$1"
-  (cd "$src" && git ls-files -z | tar --null -T - -cf -) | tar -xf - -C "$1"
-  git -C "$1" init -q -b main
-  git -C "$1" add .
-  git -C "$1" commit -q -m "Initial commit"
-}
+. "$(dirname "$0")/testlib.sh"
 
 repo="$tmp/my-app"
 fresh_repo "$repo"
@@ -39,8 +24,9 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 [ -f docs/blueprint-feedback.md ] || fail "feedback file missing"
 ! grep -q 'init\|Blueprint only' mise.toml || fail "blueprint-only tasks left in mise.toml"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
+grep -q 'agentic:update' mise.toml || fail "update task removed"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
-for s in kickoff project-setup project-management find-skills; do
+for s in kickoff project-setup project-management find-skills ux-design; do
   [ -f ".claude/skills/$s/SKILL.md" ] || fail "skill $s not reachable from .claude/skills/"
 done
 

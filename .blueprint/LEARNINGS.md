@@ -337,3 +337,35 @@ one row. Same lesson as task tracking: fix the criteria, not the list.
 and Flutter MCP server. The skills.sh directory has no review process, so
 "most installed" is no vetting. Skills that serve a later decision
 (localisation, routing) are installed when that decision is made.
+
+## 2026-11-22 · Topic 3 · Our own ux-design skill, no personas
+**Decision:** A `ux-design` skill plans apps with a UI before feature code:
+Mermaid user flows with unhappy paths, a screen list with navigation, and
+grayscale self-contained HTML wireframes in `docs/design/`, reviewed by me.
+project-setup points to it as the next step. No persona prompts.
+**Why:** Nothing planned the experience between kickoff's "what" and
+frontend-design's "how it looks". The best community option (ghaida/intent's
+journey + wireframe, CC0, active) is two 440-line skills from an 18-skill
+family; ours is short and writes where our structure expects. Personas
+("you are a senior designer") change little with current models; what makes
+a specialist useful is a procedure and tools, which is what a skill is.
+**Alternatives:** ghaida/intent (kept as a reference to borrow from),
+ThomasPraun/ux-flow-designer (right scope, unmaintained since February).
+
+## 2026-11-22 · Topic 6 · Projects update with `mise run agentic:update`
+**Decision:** Files listed in `.agents/managed.txt` (guard, the blueprint's
+skills, CI workflow, the update itself) and the "Working agreements" section
+of AGENTS.md belong to the blueprint. `.agents/update.sh` copies them from
+agentic's main, removes managed paths the blueprint dropped, records the
+commit in `.agents/blueprint-version`, stages and never commits. It only
+reports differences in project-owned files. A working agreement tells agents
+not to edit managed files. Named `agentic:update`, not `update`, so it isn't
+mistaken for a dependency update in the project's own stack.
+**Why:** My first project already needed the new skills. Splitting files
+into "blueprint-owned" and "project-owned" makes the update a copy, not a merge.
+**Alternatives:** copier (real three-way merges, but agentic would become a
+Jinja template and every project needs Python; the upgrade path if
+hand-merging hurts), agentic as a git remote (template repos have unrelated
+histories), the skills CLI (skills only).
+**Learned:** Write test helpers for the Mac too: GNU-only `sed` would have
+passed in CI and failed on my machine.
