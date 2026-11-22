@@ -40,7 +40,7 @@ grep -q '^# my-app' README.md || fail "README has no project name"
 ! grep -q 'init\|Blueprint only' mise.toml || fail "blueprint-only tasks left in mise.toml"
 grep -q 'check:guard' mise.toml || fail "shared check task removed"
 .agents/guard.test.sh >/dev/null || fail "guard tests fail after init"
-for s in kickoff project-setup project-management; do
+for s in kickoff project-setup project-management find-skills; do
   [ -f ".claude/skills/$s/SKILL.md" ] || fail "skill $s not reachable from .claude/skills/"
 done
 

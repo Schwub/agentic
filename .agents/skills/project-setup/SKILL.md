@@ -24,16 +24,8 @@ first session, and AGENTS.md says only what the repo can't show.
   tool is missing and can't go through mise, stop and say what to install.
 
 ## 3. Skills for this project
-Recommended skills, installed only when the condition holds:
-
-| Skill | When | Install |
-|---|---|---|
-| `frontend-design` | `docs/project.md` names a user interface | `npx skills@1.9.0 add anthropics/skills --skill frontend-design --agent claude-code pi -y` |
-
-- Installing downloads third-party instructions that run with full agent
-  permissions: ask the user first, then read the new `SKILL.md`.
-- Commit the skill folder in `.agents/skills/`, its link in
-  `.claude/skills/` and `skills-lock.json`.
+- Run the find-skills skill: it searches and vets third-party skills for
+  this project's stack and installs the ones the user approves.
 
 ## 4. Create the app
 - Use the stack's own generator (e.g. `flutter create .`, `npm create ...`)
