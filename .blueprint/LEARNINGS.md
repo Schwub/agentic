@@ -322,3 +322,18 @@ project used it. Tools here change monthly; criteria don't.
 **Learned:** When the field moves fast, put the criteria and the testing
 procedure in the blueprint, not the choice. A dated candidate list avoids
 re-researching in every project, and harvest keeps it current.
+
+## 2026-11-22 · Topic 3 · Skills are searched and vetted per project
+**Decision:** The fixed table of recommended skills in project-setup became
+a `find-skills` skill: it searches per stack decision (`skills find`, the
+framework's maintainers, Anthropic), vets each candidate (known source,
+licence, maintained, read every file, earns its place), proposes two to
+four and installs only what I approve. A dated `candidates.md` holds what
+was already vetted, starting with Flutter.
+**Why:** My first Flutter app got exactly one skill, because the table had
+one row. Same lesson as task tracking: fix the criteria, not the list.
+**Learned:** The Flutter team publishes 25 official skills
+(`flutter/agent-plugins`, BSD-3), several of which only work with the Dart
+and Flutter MCP server. The skills.sh directory has no review process, so
+"most installed" is no vetting. Skills that serve a later decision
+(localisation, routing) are installed when that decision is made.
